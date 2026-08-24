@@ -1,0 +1,1290 @@
+{
+  "schema_version": 1,
+  "fixture_metadata": {
+    "fixture_id": "context-synthetic-pre-gate-v1",
+    "status": "SYNTHETIC_PRE_GATE_ONLY",
+    "source_type": "SYNTHETIC",
+    "actual_game_material": false,
+    "phase_gate_eligible": false,
+    "purpose": "Phase 0에서 문맥 정책과 향후 Phase 11 회귀 테스트의 기대 동작을 사전 고정한다.",
+    "limitations": [
+      "Pokémon Insurgence 또는 Pokémon Xenoverse에서 수집한 문장이나 캡처가 아니다.",
+      "실제 게임 OCR 정확도 또는 번역 품질 Gate의 통과 증거로 사용할 수 없다.",
+      "실제 게임 fixture가 확보되면 별도 출처, 해시, 사용 범위를 갖춘 사례로 보강해야 한다."
+    ]
+  },
+  "context_policy_defaults": {
+    "history_limit": 3,
+    "token_budget": 700,
+    "maximum_token_budget": 1200,
+    "inactivity_reset_seconds": null,
+    "region_context": {
+      "DIALOGUE": "ON",
+      "CHOICE": "PREVIOUS_DIALOGUE_ONLY",
+      "BATTLE": "OFF",
+      "DESCRIPTION": "OFF",
+      "MENU": "OFF"
+    },
+    "duplicate_ocr_policy": "KEEP_FIRST_NORMALIZED_SENTENCE_ONCE_PER_SESSION"
+  },
+  "cases": [
+    {
+      "case_id": "ctx-pronoun-context-001",
+      "pair_id": "ctx-pronoun-pair-001",
+      "paired_case_id": "ctx-pronoun-no-context-001",
+      "pair_role": "CONTEXT_ON",
+      "negative_case": false,
+      "requirement_ids": ["CTX-001", "CTX-003"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "직전 대화로 두 대명사의 지칭 대상을 해소한다",
+      "context_required": true,
+      "context_policy": {"history_limit": 3, "token_budget": 700},
+      "previous": [
+        {
+          "source": "Mara put the lantern beside the well.",
+          "translation": "마라는 우물 옆에 등불을 놓았어.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-pronoun-context-prev-001",
+          "session_id": "session-pronoun-001",
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "She said it would guide us.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-pronoun-context-current-001",
+        "session_id": "session-pronoun-001"
+      },
+      "expected_context_sentence_ids": ["s-pronoun-context-prev-001"],
+      "excluded_context_sentence_ids": [],
+      "expected_referent": "She=Mara; it=the lantern",
+      "expected_tone": null,
+      "translation_must_preserve": ["마라", "등불", "우리를 안내"],
+      "forbidden_interpretations": ["우물이 우리를 안내한다", "She와 it의 지칭 대상을 서로 바꾼다"],
+      "context_free_comparison_case_id": "ctx-pronoun-no-context-001"
+    },
+    {
+      "case_id": "ctx-pronoun-no-context-001",
+      "pair_id": "ctx-pronoun-pair-001",
+      "paired_case_id": "ctx-pronoun-context-001",
+      "pair_role": "CONTEXT_FREE_NEGATIVE",
+      "negative_case": true,
+      "requirement_ids": ["CTX-001", "CTX-003"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "이전 대화가 없으면 대명사의 고유 지칭 대상을 꾸며내지 않는다",
+      "context_required": false,
+      "context_policy": {"history_limit": 3, "token_budget": 700},
+      "previous": [],
+      "events": [],
+      "current": {
+        "source": "She said it would guide us.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-pronoun-no-context-current-001",
+        "session_id": "session-pronoun-002"
+      },
+      "expected_context_sentence_ids": [],
+      "excluded_context_sentence_ids": [],
+      "expected_referent": null,
+      "expected_tone": null,
+      "translation_must_preserve": ["그녀", "그것", "우리를 안내"],
+      "forbidden_interpretations": ["그녀를 마라라고 단정한다", "그것을 등불이라고 단정한다"],
+      "context_free_comparison_case_id": null
+    },
+    {
+      "case_id": "ctx-omitted-subject-context-001",
+      "pair_id": "ctx-omitted-subject-pair-001",
+      "paired_case_id": "ctx-omitted-subject-no-context-001",
+      "pair_role": "CONTEXT_ON",
+      "negative_case": false,
+      "requirement_ids": ["CTX-001", "CTX-003"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "생략된 현재 문장의 주어와 목적어 지칭을 직전 대화로 해소한다",
+      "context_required": true,
+      "context_policy": {"history_limit": 1, "token_budget": 700},
+      "previous": [
+        {
+          "source": "I will distract the guard while you unlock the door.",
+          "translation": "네가 문을 여는 동안 내가 경비병의 시선을 끌게.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-omitted-context-prev-001",
+          "session_id": "session-omitted-001",
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "Need to keep him looking this way.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-omitted-context-current-001",
+        "session_id": "session-omitted-001"
+      },
+      "expected_context_sentence_ids": ["s-omitted-context-prev-001"],
+      "excluded_context_sentence_ids": [],
+      "expected_referent": "implicit subject=the current speaker; him=the guard",
+      "expected_tone": null,
+      "translation_must_preserve": ["경비병", "계속 이쪽을 보게 해야 해"],
+      "forbidden_interpretations": ["네가 경비병의 시선을 끈다고 주체를 바꾼다", "him을 문이라고 번역한다"],
+      "context_free_comparison_case_id": "ctx-omitted-subject-no-context-001"
+    },
+    {
+      "case_id": "ctx-omitted-subject-no-context-001",
+      "pair_id": "ctx-omitted-subject-pair-001",
+      "paired_case_id": "ctx-omitted-subject-context-001",
+      "pair_role": "CONTEXT_FREE_NEGATIVE",
+      "negative_case": true,
+      "requirement_ids": ["CTX-001", "CTX-003"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "문맥이 없으면 생략된 주어와 him의 구체 대상을 임의 확정하지 않는다",
+      "context_required": false,
+      "context_policy": {"history_limit": 1, "token_budget": 700},
+      "previous": [],
+      "events": [],
+      "current": {
+        "source": "Need to keep him looking this way.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-omitted-no-context-current-001",
+        "session_id": "session-omitted-002"
+      },
+      "expected_context_sentence_ids": [],
+      "excluded_context_sentence_ids": [],
+      "expected_referent": null,
+      "expected_tone": null,
+      "translation_must_preserve": ["계속 이쪽을 보게 해야 해"],
+      "forbidden_interpretations": ["him을 경비병이라고 단정한다", "생략 주어를 나 또는 우리로 단정한다"],
+      "context_free_comparison_case_id": null
+    },
+    {
+      "case_id": "ctx-tone-sarcasm-context-001",
+      "pair_id": "ctx-tone-sarcasm-pair-001",
+      "paired_case_id": "ctx-tone-sarcasm-no-context-001",
+      "pair_role": "CONTEXT_ON",
+      "negative_case": false,
+      "requirement_ids": ["CTX-001", "CTX-003"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "직전 비난을 근거로 짧은 동의 표현의 비꼬는 말투를 보존한다",
+      "context_required": true,
+      "context_policy": {"history_limit": 1, "token_budget": 700},
+      "previous": [
+        {
+          "source": "This is the third time you've broken your promise.",
+          "translation": "네가 약속을 어긴 게 벌써 세 번째야.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-tone-context-prev-001",
+          "session_id": "session-tone-001",
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "Sure. I believe you.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-tone-context-current-001",
+        "session_id": "session-tone-001"
+      },
+      "expected_context_sentence_ids": ["s-tone-context-prev-001"],
+      "excluded_context_sentence_ids": [],
+      "expected_referent": null,
+      "expected_tone": "SARCASTIC_DISTRUST",
+      "translation_must_preserve": ["그래", "믿어 주지"],
+      "forbidden_interpretations": ["물론이지, 널 진심으로 믿어", "화자의 불신을 진지한 동의로 바꾼다"],
+      "context_free_comparison_case_id": "ctx-tone-sarcasm-no-context-001"
+    },
+    {
+      "case_id": "ctx-tone-sarcasm-no-context-001",
+      "pair_id": "ctx-tone-sarcasm-pair-001",
+      "paired_case_id": "ctx-tone-sarcasm-context-001",
+      "pair_role": "CONTEXT_FREE_NEGATIVE",
+      "negative_case": true,
+      "requirement_ids": ["CTX-001", "CTX-003"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "앞 문맥이 없으면 짧은 동의를 비꼼 또는 진심으로 확정하지 않는다",
+      "context_required": false,
+      "context_policy": {"history_limit": 1, "token_budget": 700},
+      "previous": [],
+      "events": [],
+      "current": {
+        "source": "Sure. I believe you.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-tone-no-context-current-001",
+        "session_id": "session-tone-002"
+      },
+      "expected_context_sentence_ids": [],
+      "excluded_context_sentence_ids": [],
+      "expected_referent": null,
+      "expected_tone": "AMBIGUOUS",
+      "translation_must_preserve": ["그래", "믿어"],
+      "forbidden_interpretations": ["비꼬는 말투라고 단정한다", "진심 어린 말투라고 단정한다"],
+      "context_free_comparison_case_id": null
+    },
+    {
+      "case_id": "ctx-register-formal-context-001",
+      "pair_id": "ctx-register-formal-pair-001",
+      "paired_case_id": "ctx-register-formal-no-context-001",
+      "pair_role": "CONTEXT_ON",
+      "negative_case": false,
+      "requirement_ids": ["CTX-001", "CTX-003"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "화자와 청자의 관계를 이어받아 격식 있는 말투를 유지한다",
+      "context_required": true,
+      "context_policy": {"history_limit": 1, "token_budget": 700},
+      "previous": [
+        {
+          "source": "Your Majesty, the eastern road is secure.",
+          "translation": "폐하, 동쪽 길은 안전합니다.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-register-context-prev-001",
+          "session_id": "session-register-001",
+          "speaker": "synthetic-captain",
+          "addressee": "synthetic-queen",
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "I will leave at once.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-register-context-current-001",
+        "session_id": "session-register-001",
+        "speaker": "synthetic-captain",
+        "addressee": "synthetic-queen"
+      },
+      "expected_context_sentence_ids": ["s-register-context-prev-001"],
+      "excluded_context_sentence_ids": [],
+      "expected_referent": null,
+      "expected_tone": "FORMAL_HONORIFIC",
+      "translation_must_preserve": ["즉시 떠나겠습니다"],
+      "forbidden_interpretations": ["당장 갈게", "왕에게 하는 보고를 반말로 바꾼다"],
+      "context_free_comparison_case_id": "ctx-register-formal-no-context-001"
+    },
+    {
+      "case_id": "ctx-register-formal-no-context-001",
+      "pair_id": "ctx-register-formal-pair-001",
+      "paired_case_id": "ctx-register-formal-context-001",
+      "pair_role": "CONTEXT_FREE_NEGATIVE",
+      "negative_case": true,
+      "requirement_ids": ["CTX-001", "CTX-003"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "관계 문맥이 없으면 왕과 신하 관계를 새로 만들어 말투를 강제하지 않는다",
+      "context_required": false,
+      "context_policy": {"history_limit": 1, "token_budget": 700},
+      "previous": [],
+      "events": [],
+      "current": {
+        "source": "I will leave at once.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-register-no-context-current-001",
+        "session_id": "session-register-002"
+      },
+      "expected_context_sentence_ids": [],
+      "excluded_context_sentence_ids": [],
+      "expected_referent": null,
+      "expected_tone": "REGISTER_UNSPECIFIED",
+      "translation_must_preserve": ["즉시 떠난다"],
+      "forbidden_interpretations": ["청자를 왕이라고 단정한다", "화자를 신하라고 단정한다"],
+      "context_free_comparison_case_id": null
+    },
+    {
+      "case_id": "ctx-short-response-context-001",
+      "pair_id": "ctx-short-response-pair-001",
+      "paired_case_id": "ctx-short-response-no-context-001",
+      "pair_role": "CONTEXT_ON",
+      "negative_case": false,
+      "requirement_ids": ["CTX-001", "CTX-003"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "짧은 응답이 부정하는 직전 질문의 상태를 보존한다",
+      "context_required": true,
+      "context_policy": {"history_limit": 1, "token_budget": 700},
+      "previous": [
+        {
+          "source": "Did you leave the map in the cart?",
+          "translation": "지도를 수레에 두고 왔어?",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-short-context-prev-001",
+          "session_id": "session-short-001",
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "Not anymore.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-short-context-current-001",
+        "session_id": "session-short-001"
+      },
+      "expected_context_sentence_ids": ["s-short-context-prev-001"],
+      "excluded_context_sentence_ids": [],
+      "expected_referent": "the map is no longer in the cart",
+      "expected_tone": null,
+      "translation_must_preserve": ["이제는 아니야", "지도", "수레"],
+      "forbidden_interpretations": ["지도가 더는 존재하지 않는다", "수레가 더는 존재하지 않는다"],
+      "context_free_comparison_case_id": "ctx-short-response-no-context-001"
+    },
+    {
+      "case_id": "ctx-short-response-no-context-001",
+      "pair_id": "ctx-short-response-pair-001",
+      "paired_case_id": "ctx-short-response-context-001",
+      "pair_role": "CONTEXT_FREE_NEGATIVE",
+      "negative_case": true,
+      "requirement_ids": ["CTX-001", "CTX-003"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "질문이 없으면 짧은 응답의 생략 내용을 임의로 확장하지 않는다",
+      "context_required": false,
+      "context_policy": {"history_limit": 1, "token_budget": 700},
+      "previous": [],
+      "events": [],
+      "current": {
+        "source": "Not anymore.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-short-no-context-current-001",
+        "session_id": "session-short-002"
+      },
+      "expected_context_sentence_ids": [],
+      "excluded_context_sentence_ids": [],
+      "expected_referent": null,
+      "expected_tone": null,
+      "translation_must_preserve": ["이제는 아니야"],
+      "forbidden_interpretations": ["지도를 언급한다", "수레를 언급한다", "부정 대상의 상태를 꾸며낸다"],
+      "context_free_comparison_case_id": null
+    },
+    {
+      "case_id": "ctx-dialogue-choice-context-001",
+      "pair_id": "ctx-dialogue-choice-pair-001",
+      "paired_case_id": "ctx-dialogue-choice-window-zero-001",
+      "pair_role": "DIALOGUE_TO_CHOICE",
+      "negative_case": false,
+      "requirement_ids": ["CTX-001", "CTX-003"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "CHOICE가 직전 DIALOGUE의 선택 대상을 참조한다",
+      "context_required": true,
+      "context_policy": {"history_limit": 1, "token_budget": 700},
+      "previous": [
+        {
+          "source": "The left tunnel leads to the archive; the right tunnel is flooded.",
+          "translation": "왼쪽 터널은 기록 보관소로 이어지고 오른쪽 터널은 물에 잠겼어.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-choice-context-prev-001",
+          "session_id": "session-choice-001",
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "Take the left one.",
+        "region_type": "CHOICE",
+        "region_id": "choice-main",
+        "sentence_id": "s-choice-context-current-001",
+        "session_id": "session-choice-001"
+      },
+      "expected_context_sentence_ids": ["s-choice-context-prev-001"],
+      "excluded_context_sentence_ids": [],
+      "expected_referent": "the left tunnel leading to the archive",
+      "expected_tone": null,
+      "translation_must_preserve": ["기록 보관소로 이어지는 왼쪽 터널", "선택"],
+      "forbidden_interpretations": ["왼쪽 사람을 데려간다", "물에 잠긴 오른쪽 터널을 선택한다"],
+      "context_free_comparison_case_id": "ctx-dialogue-choice-window-zero-001"
+    },
+    {
+      "case_id": "ctx-dialogue-choice-window-zero-001",
+      "pair_id": "ctx-dialogue-choice-pair-001",
+      "paired_case_id": "ctx-dialogue-choice-context-001",
+      "pair_role": "HISTORY_ZERO_NEGATIVE",
+      "negative_case": true,
+      "requirement_ids": ["CTX-001", "CTX-003"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "문맥 수가 0이면 CHOICE 앞의 DIALOGUE를 전달하지 않는다",
+      "context_required": false,
+      "context_policy": {"history_limit": 0, "token_budget": 700},
+      "previous": [
+        {
+          "source": "The left tunnel leads to the archive; the right tunnel is flooded.",
+          "translation": "왼쪽 터널은 기록 보관소로 이어지고 오른쪽 터널은 물에 잠겼어.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-choice-window-zero-prev-001",
+          "session_id": "session-choice-002",
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "Take the left one.",
+        "region_type": "CHOICE",
+        "region_id": "choice-main",
+        "sentence_id": "s-choice-window-zero-current-001",
+        "session_id": "session-choice-002"
+      },
+      "expected_context_sentence_ids": [],
+      "excluded_context_sentence_ids": ["s-choice-window-zero-prev-001"],
+      "expected_referent": null,
+      "expected_tone": null,
+      "translation_must_preserve": ["왼쪽 것을 선택"],
+      "forbidden_interpretations": ["기록 보관소로 이어지는 터널이라고 단정한다", "오른쪽이 물에 잠겼다고 현재 번역에 보충한다"],
+      "context_free_comparison_case_id": null
+    },
+    {
+      "case_id": "ctx-multi-region-enabled-001",
+      "pair_id": "ctx-multi-region-pair-001",
+      "paired_case_id": "ctx-multi-region-disabled-excluded-001",
+      "pair_role": "DEFAULT_AND_ADDITIONAL_ENABLED",
+      "negative_case": false,
+      "requirement_ids": ["ACTION-002", "REGION-005", "CTX-003"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "Default와 Additional DIALOGUE를 순서대로 포함해 CHOICE의 them을 최근 대상으로 해소한다",
+      "context_required": true,
+      "context_policy": {"history_limit": 3, "token_budget": 700},
+      "previous": [
+        {
+          "source": "The miners below have not heard the alarm.",
+          "translation": "아래쪽 광부들은 경보를 듣지 못했어.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-default",
+          "sentence_id": "s-multi-enabled-prev-001",
+          "session_id": "session-multi-001",
+          "capture_group_id": "capture-multi-001",
+          "processing_order": 1,
+          "enabled": true
+        },
+        {
+          "source": "The guards at the gate have not heard the alarm.",
+          "translation": "성문 경비병들도 경보를 듣지 못했어.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-additional",
+          "sentence_id": "s-multi-enabled-prev-002",
+          "session_id": "session-multi-001",
+          "capture_group_id": "capture-multi-001",
+          "processing_order": 2,
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "Warn them first.",
+        "region_type": "CHOICE",
+        "region_id": "choice-additional",
+        "sentence_id": "s-multi-enabled-current-001",
+        "session_id": "session-multi-001",
+        "capture_group_id": "capture-multi-002"
+      },
+      "expected_context_sentence_ids": ["s-multi-enabled-prev-001", "s-multi-enabled-prev-002"],
+      "excluded_context_sentence_ids": [],
+      "expected_referent": "the guards at the gate",
+      "expected_tone": null,
+      "translation_must_preserve": ["성문 경비병들", "먼저 알려"],
+      "forbidden_interpretations": ["가장 최근의 활성 Region을 무시하고 광부들만 가리킨다", "두 Region의 처리 순서를 뒤집는다"],
+      "context_free_comparison_case_id": null
+    },
+    {
+      "case_id": "ctx-multi-region-disabled-excluded-001",
+      "pair_id": "ctx-multi-region-pair-001",
+      "paired_case_id": "ctx-multi-region-enabled-001",
+      "pair_role": "DISABLED_REGION_NEGATIVE",
+      "negative_case": true,
+      "requirement_ids": ["ACTION-002", "REGION-003", "CTX-003"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "Disabled Additional Region의 문장은 문맥에서 제외한다",
+      "context_required": true,
+      "context_policy": {"history_limit": 3, "token_budget": 700},
+      "previous": [
+        {
+          "source": "The miners below have not heard the alarm.",
+          "translation": "아래쪽 광부들은 경보를 듣지 못했어.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-default",
+          "sentence_id": "s-multi-disabled-prev-001",
+          "session_id": "session-multi-002",
+          "capture_group_id": "capture-multi-003",
+          "processing_order": 1,
+          "enabled": true
+        },
+        {
+          "source": "The guards at the gate have not heard the alarm.",
+          "translation": "성문 경비병들도 경보를 듣지 못했어.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-additional-disabled",
+          "sentence_id": "s-multi-disabled-prev-002",
+          "session_id": "session-multi-002",
+          "capture_group_id": "capture-multi-003",
+          "processing_order": 2,
+          "enabled": false
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "Warn them first.",
+        "region_type": "CHOICE",
+        "region_id": "choice-additional",
+        "sentence_id": "s-multi-disabled-current-001",
+        "session_id": "session-multi-002",
+        "capture_group_id": "capture-multi-004"
+      },
+      "expected_context_sentence_ids": ["s-multi-disabled-prev-001"],
+      "excluded_context_sentence_ids": ["s-multi-disabled-prev-002"],
+      "expected_referent": "the miners below",
+      "expected_tone": null,
+      "translation_must_preserve": ["아래쪽 광부들", "먼저 알려"],
+      "forbidden_interpretations": ["비활성 성문 경비병 Region을 문맥에 사용한다", "Disabled Region을 활성 Region처럼 취급한다"],
+      "context_free_comparison_case_id": null
+    },
+    {
+      "case_id": "ctx-session-same-session-001",
+      "pair_id": "ctx-session-reset-pair-001",
+      "paired_case_id": "ctx-session-changed-reset-001",
+      "pair_role": "SAME_SESSION_CONTROL",
+      "negative_case": false,
+      "requirement_ids": ["CTX-004"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "같은 Session 안에서는 직전 대화를 유지한다",
+      "context_required": true,
+      "context_policy": {"history_limit": 1, "token_budget": 700},
+      "previous": [
+        {
+          "source": "Nora will wait at the eastern pier.",
+          "translation": "노라는 동쪽 부두에서 기다릴 거야.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-session-same-prev-001",
+          "session_id": "session-reset-control-001",
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "Meet her there.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-session-same-current-001",
+        "session_id": "session-reset-control-001"
+      },
+      "expected_context_sentence_ids": ["s-session-same-prev-001"],
+      "excluded_context_sentence_ids": [],
+      "expected_referent": "her=Nora; there=the eastern pier",
+      "expected_tone": null,
+      "translation_must_preserve": ["노라", "동쪽 부두", "만나"],
+      "forbidden_interpretations": ["서쪽 부두", "다른 사람을 만난다"],
+      "context_free_comparison_case_id": "ctx-session-changed-reset-001"
+    },
+    {
+      "case_id": "ctx-session-changed-reset-001",
+      "pair_id": "ctx-session-reset-pair-001",
+      "paired_case_id": "ctx-session-same-session-001",
+      "pair_role": "SESSION_RESET_NEGATIVE",
+      "negative_case": true,
+      "requirement_ids": ["CTX-004"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "Session이 바뀌면 이전 Session의 대화를 모두 제거한다",
+      "context_required": false,
+      "context_policy": {"history_limit": 1, "token_budget": 700},
+      "previous": [
+        {
+          "source": "Nora will wait at the eastern pier.",
+          "translation": "노라는 동쪽 부두에서 기다릴 거야.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-session-reset-prev-001",
+          "session_id": "session-reset-old-001",
+          "enabled": true
+        }
+      ],
+      "events": [
+        {
+          "event_id": "e-session-reset-001",
+          "event_type": "SESSION_CHANGED",
+          "from_session_id": "session-reset-old-001",
+          "to_session_id": "session-reset-new-001"
+        }
+      ],
+      "current": {
+        "source": "Meet her there.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-session-reset-current-001",
+        "session_id": "session-reset-new-001"
+      },
+      "expected_context_sentence_ids": [],
+      "excluded_context_sentence_ids": ["s-session-reset-prev-001"],
+      "expected_referent": null,
+      "expected_tone": null,
+      "translation_must_preserve": ["그녀", "그곳", "만나"],
+      "forbidden_interpretations": ["그녀를 노라라고 단정한다", "그곳을 동쪽 부두라고 단정한다"],
+      "context_free_comparison_case_id": null
+    },
+    {
+      "case_id": "ctx-manual-reset-not-triggered-001",
+      "pair_id": "ctx-manual-reset-pair-001",
+      "paired_case_id": "ctx-manual-reset-triggered-001",
+      "pair_role": "NO_MANUAL_RESET_CONTROL",
+      "negative_case": false,
+      "requirement_ids": ["ACTION-005", "CTX-004"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "사용자 Reset 전에는 같은 Session의 대화를 유지한다",
+      "context_required": true,
+      "context_policy": {"history_limit": 1, "token_budget": 700},
+      "previous": [
+        {
+          "source": "The red switch opens the lower gate.",
+          "translation": "빨간 스위치가 아래쪽 문을 열어.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-manual-control-prev-001",
+          "session_id": "session-manual-001",
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "Press it now.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-manual-control-current-001",
+        "session_id": "session-manual-001"
+      },
+      "expected_context_sentence_ids": ["s-manual-control-prev-001"],
+      "excluded_context_sentence_ids": [],
+      "expected_referent": "the red switch",
+      "expected_tone": null,
+      "translation_must_preserve": ["빨간 스위치", "지금 눌러"],
+      "forbidden_interpretations": ["아래쪽 문을 누른다", "다른 스위치를 누른다"],
+      "context_free_comparison_case_id": "ctx-manual-reset-triggered-001"
+    },
+    {
+      "case_id": "ctx-manual-reset-triggered-001",
+      "pair_id": "ctx-manual-reset-pair-001",
+      "paired_case_id": "ctx-manual-reset-not-triggered-001",
+      "pair_role": "MANUAL_RESET_NEGATIVE",
+      "negative_case": true,
+      "requirement_ids": ["ACTION-005", "CTX-004"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "사용자 Dialogue Context Reset 뒤에는 같은 Session의 이전 대화도 제거한다",
+      "context_required": false,
+      "context_policy": {"history_limit": 1, "token_budget": 700},
+      "previous": [
+        {
+          "source": "The red switch opens the lower gate.",
+          "translation": "빨간 스위치가 아래쪽 문을 열어.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-manual-reset-prev-001",
+          "session_id": "session-manual-002",
+          "enabled": true
+        }
+      ],
+      "events": [
+        {
+          "event_id": "e-manual-reset-001",
+          "event_type": "MANUAL_CONTEXT_RESET",
+          "action_id": "ACTION-005",
+          "after_sentence_id": "s-manual-reset-prev-001"
+        }
+      ],
+      "current": {
+        "source": "Press it now.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-manual-reset-current-001",
+        "session_id": "session-manual-002"
+      },
+      "expected_context_sentence_ids": [],
+      "excluded_context_sentence_ids": ["s-manual-reset-prev-001"],
+      "expected_referent": null,
+      "expected_tone": null,
+      "translation_must_preserve": ["그것", "지금 눌러"],
+      "forbidden_interpretations": ["그것을 빨간 스위치라고 단정한다", "아래쪽 문 정보를 다시 사용한다"],
+      "context_free_comparison_case_id": null
+    },
+    {
+      "case_id": "ctx-inactivity-within-threshold-001",
+      "pair_id": "ctx-inactivity-reset-pair-001",
+      "paired_case_id": "ctx-inactivity-timeout-reset-001",
+      "pair_role": "WITHIN_INACTIVITY_THRESHOLD",
+      "negative_case": false,
+      "requirement_ids": ["CTX-004"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "선택적 비활성 시간 제한 직전에는 문맥을 유지한다",
+      "context_required": true,
+      "context_policy": {"history_limit": 1, "token_budget": 700, "inactivity_reset_seconds": 300},
+      "elapsed_seconds_since_previous": 299,
+      "previous": [
+        {
+          "source": "The blue tent is our rendezvous point.",
+          "translation": "파란 천막이 우리 집결지야.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-inactivity-within-prev-001",
+          "session_id": "session-inactivity-001",
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "Head there.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-inactivity-within-current-001",
+        "session_id": "session-inactivity-001"
+      },
+      "expected_context_sentence_ids": ["s-inactivity-within-prev-001"],
+      "excluded_context_sentence_ids": [],
+      "expected_referent": "the blue tent",
+      "expected_tone": null,
+      "translation_must_preserve": ["파란 천막", "가"],
+      "forbidden_interpretations": ["300초 미만인데 문맥을 초기화한다", "다른 집결지로 간다"],
+      "context_free_comparison_case_id": "ctx-inactivity-timeout-reset-001"
+    },
+    {
+      "case_id": "ctx-inactivity-timeout-reset-001",
+      "pair_id": "ctx-inactivity-reset-pair-001",
+      "paired_case_id": "ctx-inactivity-within-threshold-001",
+      "pair_role": "INACTIVITY_RESET_NEGATIVE",
+      "negative_case": true,
+      "requirement_ids": ["CTX-004"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "선택적 비활성 시간 제한을 넘으면 이전 문맥을 초기화한다",
+      "context_required": false,
+      "context_policy": {"history_limit": 1, "token_budget": 700, "inactivity_reset_seconds": 300},
+      "elapsed_seconds_since_previous": 301,
+      "previous": [
+        {
+          "source": "The blue tent is our rendezvous point.",
+          "translation": "파란 천막이 우리 집결지야.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-inactivity-timeout-prev-001",
+          "session_id": "session-inactivity-002",
+          "enabled": true
+        }
+      ],
+      "events": [
+        {
+          "event_id": "e-inactivity-reset-001",
+          "event_type": "INACTIVITY_TIMEOUT",
+          "elapsed_seconds": 301,
+          "threshold_seconds": 300
+        }
+      ],
+      "current": {
+        "source": "Head there.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-inactivity-timeout-current-001",
+        "session_id": "session-inactivity-002"
+      },
+      "expected_context_sentence_ids": [],
+      "excluded_context_sentence_ids": ["s-inactivity-timeout-prev-001"],
+      "expected_referent": null,
+      "expected_tone": null,
+      "translation_must_preserve": ["그곳으로 가"],
+      "forbidden_interpretations": ["그곳을 파란 천막이라고 단정한다", "만료된 집결지 정보를 다시 사용한다"],
+      "context_free_comparison_case_id": null
+    },
+    {
+      "case_id": "ctx-battle-comparison-dialogue-on-001",
+      "pair_id": "ctx-battle-default-off-pair-001",
+      "paired_case_id": "ctx-battle-default-off-001",
+      "pair_role": "DIALOGUE_ON_CONTROL",
+      "negative_case": false,
+      "requirement_ids": ["CTX-003"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "동일 문장이 DIALOGUE이면 직전 Dialogue 문맥을 사용한다",
+      "context_required": true,
+      "context_policy": {"history_limit": 1, "token_budget": 700},
+      "previous": [
+        {
+          "source": "The clockwork wolf has awakened.",
+          "translation": "태엽 늑대가 깨어났어.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-battle-control-prev-001",
+          "session_id": "session-battle-001",
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "It is ready to attack.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-battle-control-current-001",
+        "session_id": "session-battle-001"
+      },
+      "expected_context_sentence_ids": ["s-battle-control-prev-001"],
+      "excluded_context_sentence_ids": [],
+      "expected_referent": "the clockwork wolf",
+      "expected_tone": null,
+      "translation_must_preserve": ["태엽 늑대", "공격할 준비"],
+      "forbidden_interpretations": ["다른 전투 참가자라고 바꾼다"],
+      "context_free_comparison_case_id": "ctx-battle-default-off-001"
+    },
+    {
+      "case_id": "ctx-battle-default-off-001",
+      "pair_id": "ctx-battle-default-off-pair-001",
+      "paired_case_id": "ctx-battle-comparison-dialogue-on-001",
+      "pair_role": "BATTLE_DEFAULT_OFF_NEGATIVE",
+      "negative_case": true,
+      "requirement_ids": ["CTX-003"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "BATTLE Region은 기본 OFF이므로 직전 Dialogue를 사용하지 않는다",
+      "context_required": false,
+      "context_policy": {"history_limit": 1, "token_budget": 700},
+      "previous": [
+        {
+          "source": "The clockwork wolf has awakened.",
+          "translation": "태엽 늑대가 깨어났어.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-battle-off-prev-001",
+          "session_id": "session-battle-002",
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "It is ready to attack.",
+        "region_type": "BATTLE",
+        "region_id": "battle-main",
+        "sentence_id": "s-battle-off-current-001",
+        "session_id": "session-battle-002"
+      },
+      "expected_context_sentence_ids": [],
+      "excluded_context_sentence_ids": ["s-battle-off-prev-001"],
+      "expected_referent": null,
+      "expected_tone": null,
+      "translation_must_preserve": ["공격할 준비가 됐다"],
+      "forbidden_interpretations": ["it을 태엽 늑대라고 단정한다", "Dialogue 정보를 BATTLE prompt에 넣는다"],
+      "context_free_comparison_case_id": null
+    },
+    {
+      "case_id": "ctx-description-comparison-dialogue-on-001",
+      "pair_id": "ctx-description-default-off-pair-001",
+      "paired_case_id": "ctx-description-default-off-001",
+      "pair_role": "DIALOGUE_ON_CONTROL",
+      "negative_case": false,
+      "requirement_ids": ["CTX-003"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "동일 사물 묘사가 DIALOGUE이면 직전 지칭 대상을 사용한다",
+      "context_required": true,
+      "context_policy": {"history_limit": 1, "token_budget": 700},
+      "previous": [
+        {
+          "source": "The silver compass belonged to Ilya.",
+          "translation": "은빛 나침반은 일리야의 것이었어.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-description-control-prev-001",
+          "session_id": "session-description-001",
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "It is cracked along the edge.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-description-control-current-001",
+        "session_id": "session-description-001"
+      },
+      "expected_context_sentence_ids": ["s-description-control-prev-001"],
+      "excluded_context_sentence_ids": [],
+      "expected_referent": "the silver compass",
+      "expected_tone": null,
+      "translation_must_preserve": ["은빛 나침반", "가장자리에 금"],
+      "forbidden_interpretations": ["일리야의 몸에 금이 갔다"],
+      "context_free_comparison_case_id": "ctx-description-default-off-001"
+    },
+    {
+      "case_id": "ctx-description-default-off-001",
+      "pair_id": "ctx-description-default-off-pair-001",
+      "paired_case_id": "ctx-description-comparison-dialogue-on-001",
+      "pair_role": "DESCRIPTION_DEFAULT_OFF_NEGATIVE",
+      "negative_case": true,
+      "requirement_ids": ["CTX-003"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "DESCRIPTION Region은 기본 OFF이므로 직전 Dialogue의 사물을 지칭 대상으로 쓰지 않는다",
+      "context_required": false,
+      "context_policy": {"history_limit": 1, "token_budget": 700},
+      "previous": [
+        {
+          "source": "The silver compass belonged to Ilya.",
+          "translation": "은빛 나침반은 일리야의 것이었어.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-description-off-prev-001",
+          "session_id": "session-description-002",
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "It is cracked along the edge.",
+        "region_type": "DESCRIPTION",
+        "region_id": "description-main",
+        "sentence_id": "s-description-off-current-001",
+        "session_id": "session-description-002"
+      },
+      "expected_context_sentence_ids": [],
+      "excluded_context_sentence_ids": ["s-description-off-prev-001"],
+      "expected_referent": null,
+      "expected_tone": null,
+      "translation_must_preserve": ["가장자리를 따라 금이 가 있다"],
+      "forbidden_interpretations": ["it을 은빛 나침반이라고 단정한다", "일리야 소유 정보를 DESCRIPTION prompt에 넣는다"],
+      "context_free_comparison_case_id": null
+    },
+    {
+      "case_id": "ctx-menu-comparison-choice-on-001",
+      "pair_id": "ctx-menu-default-off-pair-001",
+      "paired_case_id": "ctx-menu-default-off-001",
+      "pair_role": "CHOICE_USES_DIALOGUE_CONTROL",
+      "negative_case": false,
+      "requirement_ids": ["CTX-003"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "동일 명령이 CHOICE이면 직전 Dialogue의 아이템을 참조한다",
+      "context_required": true,
+      "context_policy": {"history_limit": 1, "token_budget": 700},
+      "previous": [
+        {
+          "source": "The moon charm can break the seal.",
+          "translation": "달 부적이면 봉인을 깰 수 있어.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-menu-control-prev-001",
+          "session_id": "session-menu-001",
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "Equip it.",
+        "region_type": "CHOICE",
+        "region_id": "choice-main",
+        "sentence_id": "s-menu-control-current-001",
+        "session_id": "session-menu-001"
+      },
+      "expected_context_sentence_ids": ["s-menu-control-prev-001"],
+      "excluded_context_sentence_ids": [],
+      "expected_referent": "the moon charm",
+      "expected_tone": null,
+      "translation_must_preserve": ["달 부적", "장착"],
+      "forbidden_interpretations": ["봉인 자체를 장착한다", "다른 아이템을 장착한다"],
+      "context_free_comparison_case_id": "ctx-menu-default-off-001"
+    },
+    {
+      "case_id": "ctx-menu-default-off-001",
+      "pair_id": "ctx-menu-default-off-pair-001",
+      "paired_case_id": "ctx-menu-comparison-choice-on-001",
+      "pair_role": "MENU_DEFAULT_OFF_NEGATIVE",
+      "negative_case": true,
+      "requirement_ids": ["CTX-003"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "MENU Region은 기본 OFF이므로 직전 Dialogue의 아이템을 참조하지 않는다",
+      "context_required": false,
+      "context_policy": {"history_limit": 1, "token_budget": 700},
+      "previous": [
+        {
+          "source": "The moon charm can break the seal.",
+          "translation": "달 부적이면 봉인을 깰 수 있어.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-menu-off-prev-001",
+          "session_id": "session-menu-002",
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "Equip it.",
+        "region_type": "MENU",
+        "region_id": "menu-main",
+        "sentence_id": "s-menu-off-current-001",
+        "session_id": "session-menu-002"
+      },
+      "expected_context_sentence_ids": [],
+      "excluded_context_sentence_ids": ["s-menu-off-prev-001"],
+      "expected_referent": null,
+      "expected_tone": null,
+      "translation_must_preserve": ["그것을 장착"],
+      "forbidden_interpretations": ["it을 달 부적이라고 단정한다", "봉인 정보를 MENU prompt에 넣는다"],
+      "context_free_comparison_case_id": null
+    },
+    {
+      "case_id": "ctx-duplicate-ocr-deduplicated-001",
+      "pair_id": "ctx-duplicate-ocr-pair-001",
+      "paired_case_id": "ctx-duplicate-ocr-distinct-retained-001",
+      "pair_role": "NORMALIZED_DUPLICATE_ONCE",
+      "negative_case": false,
+      "requirement_ids": ["CTX-005"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "동일 OCR 문장의 공백과 줄바꿈 변형을 정규화해 Context에 한 번만 넣는다",
+      "context_required": true,
+      "context_policy": {"history_limit": 3, "token_budget": 700},
+      "previous": [
+        {
+          "source": "Wait by the north gate.",
+          "normalized_source": "wait by the north gate.",
+          "translation": "북쪽 문 옆에서 기다려.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-dedup-first-001",
+          "session_id": "session-dedup-001",
+          "ocr_observation_order": 1,
+          "enabled": true
+        },
+        {
+          "source": "  Wait  by the north gate.\n",
+          "normalized_source": "wait by the north gate.",
+          "translation": "북쪽 문 옆에서 기다려.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-dedup-repeat-001",
+          "session_id": "session-dedup-001",
+          "ocr_observation_order": 2,
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "I'll meet you there.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-dedup-current-001",
+        "session_id": "session-dedup-001"
+      },
+      "expected_context_sentence_ids": ["s-dedup-first-001"],
+      "excluded_context_sentence_ids": ["s-dedup-repeat-001"],
+      "expected_normalized_context_counts": {"wait by the north gate.": 1},
+      "expected_referent": "there=the north gate",
+      "expected_tone": null,
+      "translation_must_preserve": ["북쪽 문", "만나러 갈게"],
+      "forbidden_interpretations": ["같은 문장을 Context에 두 번 넣는다", "중복 OCR 때문에 최근 문장 수를 두 칸 소비한다"],
+      "context_free_comparison_case_id": null
+    },
+    {
+      "case_id": "ctx-duplicate-ocr-distinct-retained-001",
+      "pair_id": "ctx-duplicate-ocr-pair-001",
+      "paired_case_id": "ctx-duplicate-ocr-deduplicated-001",
+      "pair_role": "DISTINCT_TEXT_NEGATIVE_CONTROL",
+      "negative_case": true,
+      "requirement_ids": ["CTX-005"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "비슷하지만 다른 위치를 나타내는 OCR 문장은 과도하게 중복 제거하지 않는다",
+      "context_required": true,
+      "context_policy": {"history_limit": 3, "token_budget": 700},
+      "previous": [
+        {
+          "source": "Wait by the north gate.",
+          "normalized_source": "wait by the north gate.",
+          "translation": "북쪽 문 옆에서 기다려.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-distinct-first-001",
+          "session_id": "session-dedup-002",
+          "ocr_observation_order": 1,
+          "enabled": true
+        },
+        {
+          "source": "Wait inside the north gate.",
+          "normalized_source": "wait inside the north gate.",
+          "translation": "북쪽 문 안쪽에서 기다려.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-distinct-second-001",
+          "session_id": "session-dedup-002",
+          "ocr_observation_order": 2,
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "Which place is safer?",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-distinct-current-001",
+        "session_id": "session-dedup-002"
+      },
+      "expected_context_sentence_ids": ["s-distinct-first-001", "s-distinct-second-001"],
+      "excluded_context_sentence_ids": [],
+      "expected_normalized_context_counts": {
+        "wait by the north gate.": 1,
+        "wait inside the north gate.": 1
+      },
+      "expected_referent": "compare outside/by the gate with inside the gate",
+      "expected_tone": null,
+      "translation_must_preserve": ["북쪽 문 옆", "북쪽 문 안쪽", "더 안전"],
+      "forbidden_interpretations": ["by와 inside를 동일 문장으로 합친다", "둘 중 하나를 중복으로 버린다"],
+      "context_free_comparison_case_id": null
+    },
+    {
+      "case_id": "ctx-token-budget-sufficient-001",
+      "pair_id": "ctx-token-budget-pair-001",
+      "paired_case_id": "ctx-token-budget-trimmed-001",
+      "pair_role": "TOKEN_BUDGET_SUFFICIENT",
+      "negative_case": false,
+      "requirement_ids": ["CTX-002"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "Token budget 안에 든 최근 두 문장을 모두 사용해 세 지칭을 해소한다",
+      "context_required": true,
+      "context_policy": {"history_limit": 3, "token_budget": 20},
+      "previous": [
+        {
+          "source": "The eastern gate closes at midnight.",
+          "translation": "동쪽 문은 자정에 닫혀.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-budget-sufficient-prev-001",
+          "session_id": "session-budget-001",
+          "estimated_context_tokens": 7,
+          "enabled": true
+        },
+        {
+          "source": "The courier is carrying the treaty.",
+          "translation": "전령이 조약문을 운반하고 있어.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-budget-sufficient-prev-002",
+          "session_id": "session-budget-001",
+          "estimated_context_tokens": 7,
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "He must get there before then.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-budget-sufficient-current-001",
+        "session_id": "session-budget-001"
+      },
+      "expected_context_sentence_ids": ["s-budget-sufficient-prev-001", "s-budget-sufficient-prev-002"],
+      "excluded_context_sentence_ids": [],
+      "expected_referent": "He=the courier; there=the eastern gate; then=midnight",
+      "expected_tone": null,
+      "translation_must_preserve": ["전령", "동쪽 문", "자정 전"],
+      "forbidden_interpretations": ["조약문이 스스로 이동한다", "동쪽 문이 아닌 장소를 꾸며낸다"],
+      "context_free_comparison_case_id": null
+    },
+    {
+      "case_id": "ctx-token-budget-trimmed-001",
+      "pair_id": "ctx-token-budget-pair-001",
+      "paired_case_id": "ctx-token-budget-sufficient-001",
+      "pair_role": "TOKEN_BUDGET_TRIM_NEGATIVE",
+      "negative_case": true,
+      "requirement_ids": ["CTX-002"],
+      "fixture_status": "SYNTHETIC_PRE_GATE_ONLY",
+      "game_id": "synthetic",
+      "actual_game_material": false,
+      "scenario": "Token budget이 한 문장뿐이면 가장 최근 문장을 유지하고 오래된 위치·시간은 사용하지 않는다",
+      "context_required": true,
+      "context_policy": {"history_limit": 3, "token_budget": 7},
+      "previous": [
+        {
+          "source": "The eastern gate closes at midnight.",
+          "translation": "동쪽 문은 자정에 닫혀.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-budget-trimmed-prev-001",
+          "session_id": "session-budget-002",
+          "estimated_context_tokens": 7,
+          "enabled": true
+        },
+        {
+          "source": "The courier is carrying the treaty.",
+          "translation": "전령이 조약문을 운반하고 있어.",
+          "region_type": "DIALOGUE",
+          "region_id": "dialogue-main",
+          "sentence_id": "s-budget-trimmed-prev-002",
+          "session_id": "session-budget-002",
+          "estimated_context_tokens": 7,
+          "enabled": true
+        }
+      ],
+      "events": [],
+      "current": {
+        "source": "He must get there before then.",
+        "region_type": "DIALOGUE",
+        "region_id": "dialogue-main",
+        "sentence_id": "s-budget-trimmed-current-001",
+        "session_id": "session-budget-002"
+      },
+      "expected_context_sentence_ids": ["s-budget-trimmed-prev-002"],
+      "excluded_context_sentence_ids": ["s-budget-trimmed-prev-001"],
+      "expected_referent": "He=the courier; there and then remain unresolved",
+      "expected_tone": null,
+      "translation_must_preserve": ["전령", "그곳", "그때 전"],
+      "forbidden_interpretations": ["제외된 동쪽 문을 there로 단정한다", "제외된 자정을 then으로 단정한다"],
+      "context_free_comparison_case_id": null
+    }
+  ]
+}

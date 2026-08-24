@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "question_id": "OR-Q-0006",
+  "title": "Can the Windows release separate offline installation from fully local translation and verify every bundled component?",
+  "status": "ACTIVE",
+  "created_on": "2026-08-24",
+  "phase_scope": [18],
+  "requirement_ids": [
+    "PKG-001",
+    "PKG-002",
+    "PKG-003",
+    "PKG-004",
+    "PKG-005",
+    "PKG-006",
+    "PKG-007",
+    "PKG-008",
+    "PKG-009",
+    "PKG-010",
+    "PKG-011",
+    "OPENR-003",
+    "OPENR-005",
+    "OPENR-006"
+  ],
+  "research_question": "Can a Windows x64 Nuitka standalone plus a per-user Inno Setup installer start without Python, WSL, an existing Paddle cache or external network access, use explicit verified OCR assets, preserve mutable LocalAppData across upgrade/uninstall, and make a separately gated FULL_LOCAL claim only when an approved Windows llama runtime and GGUF complete an app-owned lifecycle?",
+  "hypothesis": {
+    "statement": "A strict component manifest, executable-relative immutable resource locator, explicit Paddle model directories and separate BASE/FULL_LOCAL SKUs can make offline installation reproducible without overstating offline translation before the local provider is actually bundled and tested.",
+    "falsification_criteria": [
+      "The standalone application requires a repository, development venv, Python installation, WSL or a populated PaddleX user cache to complete first launch and OCR.",
+      "A missing, tampered, partially installed, path-escaping or unapproved component is accepted as release-ready.",
+      "The BASE product is presented as offline translation even though its configured translation provider is external.",
+      "Upgrade or default uninstall removes or corrupts the existing LocalAppData config, database, Profile or Glossary.",
+      "A FULL_LOCAL run leaves an owned llama-server process alive or opens it beyond loopback after app shutdown.",
+      "The installer performs an undisclosed network download or the release claims authenticity without validated signing provenance."
+    ]
+  },
+  "registration": {
+    "status": "RETROSPECTIVE",
+    "notes": "Official-source review and the repository/toolchain audit occurred before this question file was added. No actual standalone, installer or clean-VM run has occurred, so all implementation and offline Gates remain NOT_EVALUATED."
+  },
+  "source_ids": [
+    "OR-S-0030",
+    "OR-S-0031",
+    "OR-S-0032",
+    "OR-S-0033",
+    "OR-S-0034",
+    "OR-S-0035",
+    "OR-S-0036",
+    "OR-S-0037",
+    "OR-S-0038",
+    "OR-S-0039"
+  ],
+  "experiment_ids": [],
+  "decision_ids": ["OR-D-0002"],
+  "constraints": [
+    "The formal current Phase remains Phase 0 until actual game fixtures exist; Phase 18 is forward Generic work only.",
+    "Generic tiny-asset tests and developer-machine checks are CONTRACT_ONLY/NON_GATE and cannot promote either offline Gate.",
+    "The Rosetta GGUF remains NOASSERTION for redistribution until an auditable model license grants the required rights.",
+    "The existing WSL llama-server is a Linux development dependency and cannot be reused as a Windows installer component.",
+    "Authenticode requires an external signing identity and timestamp service not present in the repository."
+  ]
+}

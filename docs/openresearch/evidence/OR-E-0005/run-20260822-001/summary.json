@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "experiment_id": "OR-E-0005",
+  "run_id": "run-20260822-001",
+  "classification": "SYNTHETIC_NON_GATE",
+  "phase_6_actual_game_gate": "NOT_EVALUATED",
+  "phase_9_overlay_gate": "NOT_EVALUATED",
+  "limitations": [
+    "All inputs are repository-owned synthetic dialogue, not either target game.",
+    "benchmark_preview and benchmark_commit are in-memory sinks, not the Phase 9 Overlay.",
+    "No two-reviewer translation-quality rubric is evaluated.",
+    "The current stream port does not expose exact finish_reason or generated-token telemetry; those fields are not recorded or inferred."
+  ],
+  "summary": {
+    "sample_count": 100,
+    "warm_up_count": 3,
+    "status_counts": {
+      "OCR_MISMATCH": 2,
+      "SUCCEEDED": 98
+    },
+    "valid_commit_count": 98,
+    "valid_commit_rate": 0.98,
+    "ocr_exact_match_count": 98,
+    "ocr_exact_match_rate": 0.98,
+    "invalid_commit_count": 0,
+    "latency": {
+      "capture": {
+        "count": 100,
+        "missing_count": 0,
+        "nearest_rank_p50_ms": 8.1638,
+        "nearest_rank_p95_ms": 10.829,
+        "maximum_ms": 13.653
+      },
+      "crop": {
+        "count": 100,
+        "missing_count": 0,
+        "nearest_rank_p50_ms": 0.2496,
+        "nearest_rank_p95_ms": 0.5201,
+        "maximum_ms": 0.617
+      },
+      "preprocess": {
+        "count": 100,
+        "missing_count": 0,
+        "nearest_rank_p50_ms": 1.3116,
+        "nearest_rank_p95_ms": 1.643,
+        "maximum_ms": 2.0676
+      },
+      "ocr": {
+        "count": 100,
+        "missing_count": 0,
+        "nearest_rank_p50_ms": 330.2117,
+        "nearest_rank_p95_ms": 367.3244,
+        "maximum_ms": 459.9947
+      },
+      "preprocess_ocr": {
+        "count": 100,
+        "missing_count": 0,
+        "nearest_rank_p50_ms": 331.64,
+        "nearest_rank_p95_ms": 368.29440000000005,
+        "maximum_ms": 461.44
+      },
+      "model_load": {
+        "count": 100,
+        "missing_count": 0,
+        "nearest_rank_p50_ms": 0.0,
+        "nearest_rank_p95_ms": 0.0,
+        "maximum_ms": 0.0
+      },
+      "glossary": {
+        "count": 100,
+        "missing_count": 0,
+        "nearest_rank_p50_ms": 0.0,
+        "nearest_rank_p95_ms": 0.0,
+        "maximum_ms": 0.0
+      },
+      "stage1_first_token": {
+        "count": 100,
+        "missing_count": 0,
+        "nearest_rank_p50_ms": 116.8583,
+        "nearest_rank_p95_ms": 159.113,
+        "maximum_ms": 187.3131
+      },
+      "stage1_first_preview": {
+        "count": 100,
+        "missing_count": 0,
+        "nearest_rank_p50_ms": 116.8769,
+        "nearest_rank_p95_ms": 159.1337,
+        "maximum_ms": 187.3476
+      },
+      "stage1_ai": {
+        "count": 100,
+        "missing_count": 0,
+        "nearest_rank_p50_ms": 324.884,
+        "nearest_rank_p95_ms": 398.0205,
+        "maximum_ms": 444.5958
+      },
+      "validation": {
+        "count": 100,
+        "missing_count": 0,
+        "nearest_rank_p50_ms": 0.0387,
+        "nearest_rank_p95_ms": 0.0715,
+        "maximum_ms": 0.0833
+      },
+      "benchmark_commit": {
+        "count": 98,
+        "missing_count": 2,
+        "nearest_rank_p50_ms": 0.0255,
+        "nearest_rank_p95_ms": 0.0511,
+        "maximum_ms": 0.0899
+      },
+      "total_stage1": {
+        "count": 100,
+        "missing_count": 0,
+        "nearest_rank_p50_ms": 687.089,
+        "nearest_rank_p95_ms": 777.9584,
+        "maximum_ms": 893.2029
+      }
+    },
+    "exploratory_700ms_latency_met": false,
+    "phase_6_gate": "NOT_EVALUATED",
+    "phase_9_overlay_gate": "NOT_EVALUATED",
+    "evidence_class": "SYNTHETIC_NON_GATE"
+  }
+}

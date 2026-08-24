@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0.0",
+  "protocol": {
+    "protocol_id": "edu-translate-openresearch",
+    "version": "0.1.0",
+    "scope": "PROJECT_LOCAL",
+    "is_external_standard": false,
+    "description": "Repository-local provenance protocol for research questions, sources, experiments, evidence and decisions."
+  },
+  "updated_on": "2026-08-24",
+  "schemas": [
+    {
+      "schema_kind": "index",
+      "path": "schemas/index.schema.json",
+      "sha256": "d10821af1c1a81c492ac7f6e9a2b26e5e6011253b4a143b1de3f104557371ff6"
+    },
+    {
+      "schema_kind": "source_ledger",
+      "path": "schemas/source-ledger.schema.json",
+      "sha256": "b51ec2d844980f8725c50ab3c49d6f61a3a7d09fc28e070fc7e1d81384a61ba2"
+    },
+    {
+      "schema_kind": "question",
+      "path": "schemas/question.schema.json",
+      "sha256": "452801b3e71c414c63d222cd3b1ee29d2e79a6d821dfb333edb6b68995b5be14"
+    },
+    {
+      "schema_kind": "experiment",
+      "path": "schemas/experiment-manifest.schema.json",
+      "sha256": "5ed2e3b2c05d50ee85f994660507068eb85287387302456f06d61fe4551d6d84"
+    },
+    {
+      "schema_kind": "decision",
+      "path": "schemas/decision.schema.json",
+      "sha256": "f6276d1e47a09b48fe3068a6890c8e98f06ff36a03659b1b421765cbb1185960"
+    }
+  ],
+  "source_ledger": {
+    "path": "sources/ledger.json",
+    "sha256": "1927f99fa96ce7bc75461f0088e1d7816811eeee61618a2b3393863230218ba5"
+  },
+  "questions": [
+    {
+      "question_id": "OR-Q-0001",
+      "path": "questions/OR-Q-0001.json",
+      "sha256": "097b0f5bbcdf383a65aecac6a1b2f00bc3d2c40828faa58062f6aac540c9649d"
+    },
+    {
+      "question_id": "OR-Q-0002",
+      "path": "questions/OR-Q-0002.json",
+      "sha256": "03347773f0e00bfdf2b7c8a1e6b07783c0bc8df114f5c8018186b7d860265db4"
+    },
+    {
+      "question_id": "OR-Q-0003",
+      "path": "questions/OR-Q-0003.json",
+      "sha256": "c0cd782a63bc9eaaa0defaad4b24d37f6a580b821b0d287e177989328bb8ce53"
+    },
+    {
+      "question_id": "OR-Q-0004",
+      "path": "questions/OR-Q-0004.json",
+      "sha256": "422e05bc9cbf54811680267bea0b3b0fb88bad03ed4c6d48bbf47222ed4def73"
+    },
+    {
+      "question_id": "OR-Q-0005",
+      "path": "questions/OR-Q-0005.json",
+      "sha256": "af3d5cf272fe3ed6460b00380163026b7caf688d708f5f91992c504ec7ec128b"
+    },
+    {
+      "question_id": "OR-Q-0006",
+      "path": "questions/OR-Q-0006.json",
+      "sha256": "437e76d3abcba24701ca623da25d0e66454d18d401119e0aa65aabe2c8b2654f"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "OR-E-0001",
+      "path": "experiments/OR-E-0001/manifest.json",
+      "sha256": "38e5238831ee5bf41a21ad91e18177a2d765aa884f6792167b70f2006e7e467b"
+    },
+    {
+      "experiment_id": "OR-E-0002",
+      "path": "experiments/OR-E-0002/manifest.json",
+      "sha256": "e74da4e4b4935333fbc8028e8eacd70ece78758f723add208c620ca65a51d81b"
+    },
+    {
+      "experiment_id": "OR-E-0003",
+      "path": "experiments/OR-E-0003/manifest.json",
+      "sha256": "76650ce2ef64fdd6d486c7e4ba2f31e2f1ceba261aa813bbc06381b86d0a1b79"
+    },
+    {
+      "experiment_id": "OR-E-0004",
+      "path": "experiments/OR-E-0004/manifest.json",
+      "sha256": "ffd1a3c91d69646a13b4ff2ac1bb0af2b2931271383935fd5a7f7939dae12959"
+    },
+    {
+      "experiment_id": "OR-E-0005",
+      "path": "experiments/OR-E-0005/manifest.json",
+      "sha256": "d8c5b8cc59600215d1431473ad4af17b734f6e1ad23f647d6225f2a5833a2f8c"
+    },
+    {
+      "experiment_id": "OR-E-0006",
+      "path": "experiments/OR-E-0006/manifest.json",
+      "sha256": "c0cc84766296b4d9b3460a6e01182dc9a8fdaf1be8aa5e862aa9d52ca1be3ace"
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "OR-D-0001",
+      "path": "decisions/OR-D-0001.json",
+      "sha256": "ad96c9f2fc048115f9ad6cb380e65b5f1aee0c4733419eb453cf3fe88a9bb2ad"
+    },
+    {
+      "decision_id": "OR-D-0002",
+      "path": "decisions/OR-D-0002.json",
+      "sha256": "e81a93ffa07ebd328890e4c08c123c5b4868e0f998b9c3cc82b109859946d4d0"
+    }
+  ]
+}

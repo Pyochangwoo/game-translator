@@ -1,0 +1,5 @@
+tests/fixtures/**/*.json text eol=lf
+tests/fixtures/fixture-set.sha256 text eol=lf
+docs/evidence/*.json text eol=lf
+docs/openresearch/**/*.json text eol=lf
+tests/assets/*.png binary

@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:edu-translate:openresearch:decision:1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "decision_id",
+    "title",
+    "status",
+    "decided_on",
+    "question_ids",
+    "source_ids",
+    "experiment_ids",
+    "decision",
+    "rationale",
+    "alternatives",
+    "limitations",
+    "gate_effect",
+    "gate_target",
+    "gate_outcome",
+    "supersedes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "decision_id": {
+      "type": "string",
+      "pattern": "^OR-D-[0-9]{4}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "status": {
+      "enum": ["PROPOSED", "ACCEPTED", "REJECTED", "FINAL", "SUPERSEDED"]
+    },
+    "decided_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "question_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^OR-Q-[0-9]{4}$"
+      }
+    },
+    "source_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^OR-S-[0-9]{4}$"
+      }
+    },
+    "experiment_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^OR-E-[0-9]{4}$"
+      }
+    },
+    "decision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "alternatives": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    },
+    "gate_effect": {
+      "enum": ["NONE", "GATE_REVIEW_ONLY", "GATE_DECISION", "PROPOSE_PLAN_CHANGE"]
+    },
+    "gate_target": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "gate_outcome": {
+      "type": ["string", "null"],
+      "enum": [null, "PASS", "FAIL", "BLOCKED"]
+    },
+    "supersedes": {
+      "type": ["string", "null"],
+      "pattern": "^OR-D-[0-9]{4}$"
+    }
+  }
+}

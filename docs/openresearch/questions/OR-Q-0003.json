@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "question_id": "OR-Q-0003",
+  "title": "Game-specific selected glossary quality and latency",
+  "status": "ACTIVE",
+  "created_on": "2026-08-22",
+  "phase_scope": [5, 6, 15],
+  "requirement_ids": ["GLOSS-002", "GLOSS-003", "GLOSS-004", "GLOSS-006", "GLOSS-008", "OPENR-002", "OPENR-005"],
+  "research_question": "Does injecting only the current sentence's deterministic, game-specific glossary matches improve terminology accuracy without unacceptable translation-latency or general-quality regressions?",
+  "hypothesis": {
+    "statement": "At most eight exact selected glossary pairs within the 1024-character budget will reduce critical terminology errors versus the no-glossary baseline while preserving plain-request behavior for no-match inputs and remaining within the project's frozen latency criteria.",
+    "falsification_criteria": [
+      "The selected-glossary condition does not reduce the preregistered critical terminology error rate.",
+      "The selected-glossary condition regresses the preregistered general translation-quality rubric or completion rate.",
+      "Glossary injection violates the frozen latency criterion or changes the request for a no-match input."
+    ]
+  },
+  "registration": {
+    "status": "NOT_YET_PREREGISTERED",
+    "notes": "OR-E-0003 is an unexecuted plan. Representative game fixtures and a blind scoring rubric must be frozen before execution."
+  },
+  "source_ids": ["OR-S-0008", "OR-S-0009"],
+  "experiment_ids": ["OR-E-0003"],
+  "decision_ids": [],
+  "constraints": [
+    "Use the deterministic longest-match and priority selection rules from docs/glossary-design.md.",
+    "Keep prompt, context, model, server and sampling settings identical between glossary and control conditions.",
+    "Keep copyrighted game text LOCAL_ONLY unless redistribution rights are verified."
+  ]
+}

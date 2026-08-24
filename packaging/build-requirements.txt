@@ -1,0 +1,5 @@
+# Install these explicitly in the repository venv before invoking build-windows.ps1.
+# The build script never installs or downloads them.
+Nuitka==4.1.1
+ordered-set==4.1.0
+zstandard==0.25.0

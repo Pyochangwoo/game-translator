@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0.0",
+  "experiment_id": "OR-E-0005",
+  "title": "Completed synthetic warm single-region pipeline benchmark",
+  "status": "COMPLETED",
+  "created_on": "2026-08-22",
+  "question_ids": ["OR-Q-0004"],
+  "requirement_ids": ["CAP-001", "OCR-001", "OCR-004", "AI-002", "PIPE-013", "PIPE-014", "PIPE-015", "OPENR-002", "OPENR-004", "OPENR-005"],
+  "evidence_scope": "SYNTHETIC",
+  "evidence_class": "PREREGISTERED_EXPERIMENT",
+  "registration": {
+    "timing": "PROSPECTIVE",
+    "registered_on": "2026-08-22",
+    "registered_before_execution": true,
+    "manifest_frozen": true,
+    "supersedes": null
+  },
+  "gate": {
+    "eligibility": "NON_GATE",
+    "outcome": "NOT_EVALUATED",
+    "target": null,
+    "reason": "This completed run used repository-owned synthetic dialogue and in-memory benchmark sinks, so it cannot evaluate the actual-game Phase 6 Gate or the future Phase 9 Overlay.",
+    "decision_id": null
+  },
+  "hypothesis": {
+    "statement": "A prospectively frozen synthetic Windows run can reproducibly characterize the warm single-region Capture→Tiny OCR→Rosetta→validated benchmark-commit path and determine whether its exploratory nearest-rank P95 is at most 700 ms without claiming an actual-game or Overlay result.",
+    "falsification_criteria": [
+      "Nearest-rank P95 from capture start through validated benchmark commit exceeds 700 ms.",
+      "Any attempted sample, timeout, OCR-empty, low-confidence, invalid response or stale result is silently omitted from the end-to-end distribution or completion denominator.",
+      "The report labels the in-memory benchmark preview or commit as the Phase 9 game Overlay.",
+      "The executed fixture set, implementation, model, server options or inclusion rules differ from the frozen manifest without a superseding experiment."
+    ]
+  },
+  "design": {
+    "baseline": "One default region per request using repository-owned synthetic dialogue rendered in the fixed 1280x720 Qt test window, Windows GDI client capture, fixed Tiny OCR preprocessing, no application translation-cache hit, the Rosetta 0.7/64 plain stream, final plain validation and an in-memory benchmark commit.",
+    "independent_variables": [],
+    "controlled_variables": [
+      "Windows build, RTX 3060 selection, power state and background-load policy",
+      "Synthetic renderer, client size, DPI, normalized region and ordered fixture case IDs",
+      "Tiny OCR artifact, preprocessing and confidence threshold",
+      "Rosetta GGUF, llama.cpp build, server arguments, prompt and glossary selection",
+      "Three successful distinct warm-up cases followed by 100 distinct measured cases",
+      "One monotonic perf_counter_ns request timeline and no application result-cache hits"
+    ],
+    "metrics": [
+      {
+        "name": "capture_to_benchmark_commit",
+        "unit": "milliseconds",
+        "aggregation": "nearest-rank P50, P95 and maximum across all 100 attempted samples",
+        "success_criterion": "Report whether nearest-rank P95 is at most 700 ms as NON_GATE only."
+      },
+      {
+        "name": "capture_latency",
+        "unit": "milliseconds",
+        "aggregation": "nearest-rank P50 and P95",
+        "success_criterion": "Report against the 70 ms project budget without making a Phase Gate decision."
+      },
+      {
+        "name": "preprocess_and_ocr_latency",
+        "unit": "milliseconds",
+        "aggregation": "nearest-rank P50 and P95",
+        "success_criterion": "Report against the 350 ms project P95 budget and retain OCR failures."
+      },
+      {
+        "name": "request_to_first_translation_delta",
+        "unit": "milliseconds",
+        "aggregation": "nearest-rank P50 and P95 for samples that produced a correlated content delta, with the missing count reported",
+        "success_criterion": "Report separately from validated completion and end to end."
+      },
+      {
+        "name": "validated_translation_latency",
+        "unit": "milliseconds",
+        "aggregation": "nearest-rank P50 and P95 for validated completions, with the missing count reported",
+        "success_criterion": "Report the existing 2000 ms Phase 6 target as an observation only."
+      },
+      {
+        "name": "ocr_exact_match_rate",
+        "unit": "proportion",
+        "aggregation": "normalized exact matches divided by all 100 attempted measured cases",
+        "success_criterion": "Report the synthetic rate; do not substitute it for actual-game OCR quality."
+      },
+      {
+        "name": "valid_benchmark_commit_rate",
+        "unit": "proportion",
+        "aggregation": "validated in-memory commits divided by all 100 attempted measured cases",
+        "success_criterion": "Every unsuccessful attempt remains in the denominator and invalid commits must equal zero."
+      }
+    ],
+    "sample_plan": {
+      "input_count": 100,
+      "request_count": 100,
+      "repeats_per_setting": 1,
+      "warmup_count": 3,
+      "inclusion_rule": "Use three successful distinct warm-up cases, then include the next 100 distinct synthetic cases in frozen order. Preserve every measured attempt, including capture, black-frame, OCR, provider, timeout, validation, cancellation and stale outcomes.",
+      "exclusion_rule": "Exclude only operator interruption before the measured sequence or independently verified instrumentation failure; preserve a reason-coded exclusion ledger and supersede rather than edit a sealed run."
+    }
+  },
+  "reproducibility": {
+    "git_commit": "3425e3edb0f21b1b4c749def55cec58d0ff4d713",
+    "command": "D:\\edu_translate\\.venv\\Scripts\\python.exe D:\\edu_translate\\tools\\benchmark_phase6_pipeline.py --manifest D:\\edu_translate\\docs\\openresearch\\experiments\\OR-E-0005\\manifest.json --fixture D:\\edu_translate\\tests\\fixtures\\dialogues.json --background D:\\edu_translate\\tests\\assets\\synthetic_dialogue_background.png --output-dir D:\\edu_translate\\docs\\openresearch\\evidence\\OR-E-0005\\run-20260822-001 --endpoint http://127.0.0.1:18080/v1/chat/completions --model game-translator-rosetta-4b --device cpu --timeout-seconds 60 --model-sha256 6251a405bfdd44abe3f4be07a78d6e38860fa29089b71c485a5ce9cf4509bb14 --server-sha256 8dde7d26da74334a28d0b449d841af0d3789dd392c38ca003a074a0ef7f5fc48 --server-version e3546c7",
+    "environment_path": "docs/openresearch/evidence/OR-E-0005/run-20260822-001/environment.json",
+    "environment_captured": true,
+    "model_identity": "YanoljaNEXT-Rosetta-4B-2511-bf16 Q5_K_M GGUF served as game-translator-rosetta-4b",
+    "model_sha256": "6251a405bfdd44abe3f4be07a78d6e38860fa29089b71c485a5ce9cf4509bb14",
+    "executable_sha256": "8dde7d26da74334a28d0b449d841af0d3789dd392c38ca003a074a0ef7f5fc48",
+    "fixture_sha256": "7a11264ad5acc9f6b0e220c7e23b4ffac3f99de1aeb542d700a709d8c62bdf89",
+    "implementation_hashes": [
+      {
+        "path": "src/game_translator/application/use_cases/translate_default_region.py",
+        "sha256": "fb8f7c1198282ec46639342ad50928ccc03fc5f6163100be87c4438dcf136bf5",
+        "verification": "INDEPENDENTLY_VERIFIED"
+      },
+      {
+        "path": "src/game_translator/application/use_cases/translate_plain.py",
+        "sha256": "251dc91de8d939df9cbc88e0434139c6e762aa3eb9c69ca1f59a0aa978cd61f8",
+        "verification": "INDEPENDENTLY_VERIFIED"
+      },
+      {
+        "path": "src/game_translator/evaluation/phase6_pipeline.py",
+        "sha256": "42717d3a97b4c8691a4af0f64c3abab128ec835128282adfb020f20dcb7d2337",
+        "verification": "INDEPENDENTLY_VERIFIED"
+      },
+      {
+        "path": "src/game_translator/infrastructure/ai/openai_stream.py",
+        "sha256": "60d3442b6729e15f9b3736de3d82bfae041f92818c5c33b388b0572ad50363d3",
+        "verification": "INDEPENDENTLY_VERIFIED"
+      },
+      {
+        "path": "src/game_translator/infrastructure/capture/windows_gdi.py",
+        "sha256": "7d16f6aa25f3bb18e7b77483ef6582adaf803741400d728e6ad1d9b1de501be9",
+        "verification": "INDEPENDENTLY_VERIFIED"
+      },
+      {
+        "path": "src/game_translator/infrastructure/ocr/paddle.py",
+        "sha256": "d54a33ea906a75f651aacf22599fc109e9a89d6de53b0df29349ac92174607b9",
+        "verification": "INDEPENDENTLY_VERIFIED"
+      },
+      {
+        "path": "src/game_translator/infrastructure/ocr/preprocess.py",
+        "sha256": "7fa902061549950f311ad2e4db5fceb3071a27e12fe410ffa10e2f9e8fd8bfbd",
+        "verification": "INDEPENDENTLY_VERIFIED"
+      },
+      {
+        "path": "tools/benchmark_phase6_pipeline.py",
+        "sha256": "a6bc9830c50d2b39f7e333135ccece8fc1532c317d2b3ad63ec308d8e0f91e41",
+        "verification": "INDEPENDENTLY_VERIFIED"
+      },
+      {
+        "path": "tools/generate_synthetic_dialogue_fixture.py",
+        "sha256": "97cedd0f125ab729564e76ae6bb54803e74831e8297b523d32c85c057426ca79",
+        "verification": "INDEPENDENTLY_VERIFIED"
+      }
+    ],
+    "limitations": [
+      "The exact case order, artifact hashes, runtime command and planned environment path are frozen; any change requires a superseding experiment.",
+      "Synthetic text and the in-memory benchmark sink do not evaluate either target game or the Phase 9 Overlay.",
+      "Translation semantic quality is not scored by the two-reviewer actual-game rubric.",
+      "The current stream port does not expose exact finish_reason or generated-token telemetry; the benchmark neither records nor infers them.",
+      "The environment artifact omits CPU, system RAM, OCR model-directory hash and the full llama-server argument vector required by the complete performance environment contract."
+    ]
+  },
+  "raw_evidence": {
+    "available": true,
+    "seal_status": "SEALED",
+    "artifacts": [
+      {
+        "artifact_id": "OR-A-E0005-RUN001-RAW",
+        "storage": "REPOSITORY",
+        "path": "docs/openresearch/evidence/OR-E-0005/run-20260822-001/raw-samples.json",
+        "sha256": "63913dc644f1e7369972c092f81d6a57fa5e67658573ae8cee0df97e45c86262",
+        "size_bytes": 75335,
+        "media_type": "application/json",
+        "verification": "INDEPENDENTLY_VERIFIED",
+        "created_at": "2026-08-22T05:06:04.216449+00:00",
+        "contains_sensitive_data": false
+      },
+      {
+        "artifact_id": "OR-A-E0005-RUN001-SUMMARY",
+        "storage": "REPOSITORY",
+        "path": "docs/openresearch/evidence/OR-E-0005/run-20260822-001/summary.json",
+        "sha256": "7f4bd48af7fbc8a3af898d398ba842d9cb7fb32b7c354c4f0f1e52087a4a2212",
+        "size_bytes": 3594,
+        "media_type": "application/json",
+        "verification": "INDEPENDENTLY_VERIFIED",
+        "created_at": "2026-08-22T05:06:04.216449+00:00",
+        "contains_sensitive_data": false
+      },
+      {
+        "artifact_id": "OR-A-E0005-RUN001-ENVIRONMENT",
+        "storage": "REPOSITORY",
+        "path": "docs/openresearch/evidence/OR-E-0005/run-20260822-001/environment.json",
+        "sha256": "f4dfc333e4e2d99819dc7684ce20035707f42f0fd2ebec6da5a2f9a2f740ae00",
+        "size_bytes": 2719,
+        "media_type": "application/json",
+        "verification": "INDEPENDENTLY_VERIFIED",
+        "created_at": "2026-08-22T05:06:04.216449+00:00",
+        "contains_sensitive_data": false
+      }
+    ],
+    "unavailability_reason": null
+  },
+  "privacy": {
+    "classification": "OPEN",
+    "contains_secrets": false,
+    "contains_personal_data": false,
+    "contains_game_content": false,
+    "redaction_notes": "The sealed repository artifacts retain only synthetic case IDs, source/output hashes, statuses, finish outcomes, stage timings, aggregate results and environment metadata. OCR comparison was in-memory only; no prompt, source, OCR text/hash, translation text, token metadata or authorization data is retained."
+  },
+  "licensing": {
+    "status": "RESTRICTED",
+    "spdx_expression": null,
+    "redistribution": "PROHIBITED",
+    "notes": "The synthetic fixture is repository-owned project material; this manifest grants no redistribution rights."
+  },
+  "source_ids": ["OR-S-0008", "OR-S-0009", "OR-S-0012", "OR-S-0013"],
+  "internal_references": ["PLAN.md", "docs/requirements-v2.0.md", "docs/performance-slo.md", "docs/phase6-synthetic-benchmark.md", "src/game_translator/evaluation/phase6_pipeline.py", "tools/benchmark_phase6_pipeline.py", "tests/fixtures/dialogues.json", "tests/assets/README.md"],
+  "reported_observation": {
+    "reported_on": "2026-08-22",
+    "summary": "The frozen synthetic run completed 3 successful distinct warm-ups and 100 distinct measured requests. It recorded 98 SUCCEEDED exact OCR/validated benchmark commits and 2 OCR_MISMATCH outcomes, with zero invalid commits. Capture-to-benchmark-commit nearest-rank P50 was 687.089 ms, P95 was 777.9584 ms and maximum was 893.2029 ms. Capture P95 was 10.829 ms; preprocess-plus-OCR P95 was 368.29440000000005 ms; first-token P95 was 159.113 ms; Stage 1 AI P95 was 398.0205 ms. The exploratory synthetic 700 ms P95 target was not met.",
+    "input_count": 100,
+    "request_count": 100,
+    "repeats_per_setting": 1,
+    "known_working_configuration": {
+      "model": "game-translator-rosetta-4b / YanoljaNEXT-Rosetta-4B-2511-bf16 Q5_K_M",
+      "stream": true,
+      "n": 1,
+      "temperature": 0.7,
+      "max_completion_tokens": 64
+    },
+    "claims_allowed": [
+      "The prospectively frozen synthetic run completed 100 measured requests after three successful warm-ups.",
+      "The synthetic Capture-to-benchmark-commit nearest-rank P95 was 777.9584 ms and refutes the registered exploratory 700 ms hypothesis for this configuration.",
+      "The synthetic OCR exact-match and validated benchmark-commit rates were both 0.98, with zero invalid commits."
+    ],
+    "claims_forbidden": [
+      "The actual-game Phase 6 Gate passed or failed.",
+      "The Phase 9 Overlay Gate passed or failed.",
+      "Either target game's OCR, translation quality or latency is represented by this synthetic run.",
+      "Translation semantic quality passed the two-reviewer rubric.",
+      "The observed 893.2029 ms maximum constitutes a preregistered 1000 ms hard-tier pass; that tier was adopted only after this run.",
+      "The incomplete environment metadata satisfies the full performance environment contract."
+    ]
+  },
+  "conclusion": {
+    "experiment_outcome": "REFUTES",
+    "statement": "The registered synthetic 700 ms hypothesis is refuted because capture-to-benchmark-commit nearest-rank P95 was 777.9584 ms across all 100 measured attempts. This is a SYNTHETIC / NON_GATE result; the actual-game Phase 6 and Phase 9 Overlay Gates remain NOT_EVALUATED.",
+    "limitations": [
+      "All input was repository-owned synthetic dialogue in a controlled Qt window rather than either target game.",
+      "The in-memory benchmark preview and commit are not the Phase 9 Overlay.",
+      "Two measured samples failed exact OCR, and translation semantic quality was not reviewed.",
+      "Exact finish_reason and generated-token telemetry were unavailable and were neither recorded nor inferred.",
+      "The environment artifact does not contain CPU, system RAM, OCR model-directory hash or the full llama-server argument vector."
+    ]
+  }
+}

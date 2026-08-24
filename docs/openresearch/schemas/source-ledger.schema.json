@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:edu-translate:openresearch:source-ledger:1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "ledger_id", "entries"],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "ledger_id": {
+      "const": "OR-SOURCE-LEDGER-0001"
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "title",
+        "publisher",
+        "url",
+        "retrieved_on",
+        "source_kind",
+        "authority",
+        "supports_claims",
+        "license",
+        "snapshot"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "pattern": "^OR-S-[0-9]{4}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "retrieved_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "source_kind": {
+          "enum": [
+            "INTERNATIONAL_RECOMMENDATION",
+            "FUNDER_GUIDANCE",
+            "RESEARCH_PAPER",
+            "PLATFORM_DOCUMENTATION",
+            "TECHNICAL_STANDARD",
+            "PRODUCT_DOCUMENTATION"
+          ]
+        },
+        "authority": {
+          "enum": ["PRIMARY", "AUTHORITATIVE", "SECONDARY"]
+        },
+        "supports_claims": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "license": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "spdx_expression", "notes"],
+          "properties": {
+            "status": {
+              "enum": ["OPEN_LICENSE", "PUBLIC_DOMAIN", "NOASSERTION", "RESTRICTED"]
+            },
+            "spdx_expression": {
+              "type": ["string", "null"],
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "notes": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          }
+        },
+        "snapshot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["stored", "path", "sha256", "reason"],
+          "properties": {
+            "stored": {
+              "type": "boolean"
+            },
+            "path": {
+              "type": ["string", "null"],
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "sha256": {
+              "type": ["string", "null"],
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          }
+        }
+      }
+    }
+  }
+}

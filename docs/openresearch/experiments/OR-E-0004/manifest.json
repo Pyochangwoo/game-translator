@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0.0",
+  "experiment_id": "OR-E-0004",
+  "title": "Planned warm Capture-to-Overlay two-tier latency experiment",
+  "status": "PLANNED",
+  "created_on": "2026-08-22",
+  "question_ids": ["OR-Q-0004"],
+  "requirement_ids": ["CAP-001", "OCR-001", "OCR-004", "AI-002", "OVR-003", "OPENR-002", "OPENR-004", "OPENR-005"],
+  "evidence_scope": "ACTUAL_GAME",
+  "evidence_class": "PLANNED_EXPERIMENT",
+  "registration": {
+    "timing": "PROSPECTIVE",
+    "registered_on": "2026-08-22",
+    "registered_before_execution": true,
+    "manifest_frozen": false,
+    "supersedes": null
+  },
+  "gate": {
+    "eligibility": "NON_GATE",
+    "outcome": "NOT_EVALUATED",
+    "target": null,
+    "reason": "The 700 ms P95 and 1000 ms per-request maximum are untested prospective targets. This plan is unfrozen and has no actual-game raw evidence.",
+    "decision_id": null
+  },
+  "hypothesis": {
+    "statement": "On the frozen target Windows and RTX 3060 environment, the warm default-region Capture→Tiny OCR→Rosetta→validated Overlay path can achieve an ideal nearest-rank P95 at or below 700 ms while keeping every included request at or below the hard 1000 ms maximum.",
+    "falsification_criteria": [
+      "Nearest-rank P95 from capture start to validated overlay commit is greater than 700 ms.",
+      "Maximum latency from capture start to validated overlay commit is greater than 1000 ms for any included request.",
+      "The result depends on excluding required failures or counting cache hits as full model-path samples.",
+      "The result violates the frozen OCR accuracy, completion or translation-quality criteria."
+    ]
+  },
+  "design": {
+    "baseline": "Warm local pipeline on one frozen default region: visible-client capture, fixed preprocessing, Tiny OCR, frozen Rosetta request and validated plain overlay commit.",
+    "independent_variables": [],
+    "controlled_variables": [
+      "Target Windows build, RTX 3060 hardware, power state and background-load policy",
+      "Game build, window size, DPI, normalized region and frozen actual-game fixture",
+      "OCR model and preprocessing, Rosetta artifact and server options, prompt and glossary snapshot",
+      "Warm-up sequence and monotonic-clock instrumentation points"
+    ],
+    "metrics": [
+      {
+        "name": "capture_to_validated_overlay",
+        "unit": "milliseconds",
+        "aggregation": "nearest-rank P50, P95 and maximum",
+        "success_criterion": "Ideal nearest-rank P95 must be at most 700 ms and the hard maximum across every included request must be at most 1000 ms. Meeting only the hard maximum does not satisfy the ideal tier."
+      },
+      {
+        "name": "capture_latency",
+        "unit": "milliseconds",
+        "aggregation": "nearest-rank P50 and P95",
+        "success_criterion": "Report against the existing 70 ms project budget without reclassifying this plan as Gate evidence."
+      },
+      {
+        "name": "preprocess_and_ocr_latency",
+        "unit": "milliseconds",
+        "aggregation": "nearest-rank P50 and P95",
+        "success_criterion": "Report against the existing 350 ms project P95 budget."
+      },
+      {
+        "name": "time_to_first_translation_delta",
+        "unit": "milliseconds",
+        "aggregation": "nearest-rank P50 and P95 from request dispatch",
+        "success_criterion": "Report separately from validated completion; do not substitute it for end-to-end latency."
+      },
+      {
+        "name": "valid_overlay_completion_rate",
+        "unit": "proportion",
+        "aggregation": "validated overlay commits divided by all included samples",
+        "success_criterion": "Must meet the frozen completion floor without silently dropping failures."
+      }
+    ],
+    "sample_plan": {
+      "input_count": 100,
+      "request_count": 100,
+      "repeats_per_setting": 1,
+      "warmup_count": 3,
+      "inclusion_rule": "Include the next 100 frozen actual-game samples after warm-up, including OCR-empty, low-confidence, timeout, invalid-response and stale-result outcomes.",
+      "exclusion_rule": "Exclude only operator interruption or independently verified instrumentation failure and retain a reason-coded exclusion ledger."
+    }
+  },
+  "reproducibility": {
+    "git_commit": null,
+    "command": null,
+    "environment_path": null,
+    "environment_captured": false,
+    "model_identity": "Planned YanoljaNEXT-Rosetta-4B-2511 Q5_K_M GGUF",
+    "model_sha256": null,
+    "executable_sha256": null,
+    "fixture_sha256": null,
+    "implementation_hashes": [],
+    "limitations": [
+      "The hardware and software environment, binaries, command, fixture and instrumentation hashes are not frozen yet.",
+      "The prospective two-tier criteria are ideal nearest-rank P95 at most 700 ms and hard per-request maximum at most 1000 ms; neither is an achieved result."
+    ]
+  },
+  "raw_evidence": {
+    "available": false,
+    "seal_status": "NOT_AVAILABLE",
+    "artifacts": [],
+    "unavailability_reason": "The experiment has not been executed."
+  },
+  "privacy": {
+    "classification": "LOCAL_ONLY",
+    "contains_secrets": false,
+    "contains_personal_data": false,
+    "contains_game_content": true,
+    "redaction_notes": "Future screenshots, OCR text, prompts and translations stay LOCAL_ONLY unless their redistribution rights are verified."
+  },
+  "licensing": {
+    "status": "NOASSERTION",
+    "spdx_expression": null,
+    "redistribution": "METADATA_ONLY",
+    "notes": "Only the plan is recorded publicly; no game content, model output or weight file is redistributed."
+  },
+  "source_ids": ["OR-S-0008", "OR-S-0009", "OR-S-0012", "OR-S-0013"],
+  "internal_references": ["PLAN.md", "docs/requirements-v2.0.md", "docs/openresearch/README.md"],
+  "reported_observation": null,
+  "conclusion": {
+    "experiment_outcome": "INCONCLUSIVE",
+    "statement": "No end-to-end run has occurred. The registry does not claim that translation can currently return or display at nearest-rank P95 within 700 ms or keep every request within 1000 ms.",
+    "limitations": [
+      "No request-level stage timings, outputs, errors or sealed artifacts exist.",
+      "The target environment and representative actual-game sample set are not frozen."
+    ]
+  }
+}

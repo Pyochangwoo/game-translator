@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "question_id": "OR-Q-0005",
+  "title": "Can stock melonDS provide a bounded non-injection text source for known ROMs?",
+  "status": "ACTIVE",
+  "created_on": "2026-08-22",
+  "phase_scope": [12, 13],
+  "requirement_ids": [
+    "TSRC-001",
+    "TSRC-002",
+    "TSRC-003",
+    "TSRC-004",
+    "TSRC-005",
+    "TSRC-006",
+    "TSRC-007",
+    "TSRC-008",
+    "TSRC-009",
+    "TSRC-010",
+    "OPENR-002",
+    "OPENR-003",
+    "OPENR-004",
+    "OPENR-005"
+  ],
+  "research_question": "For one frozen Nintendo DS ROM/build with a known dialogue-memory binding, can the app use stock melonDS 1.1 GDB RSP over loopback to perform one bounded acquisition transaction per user translation request, verify a required exact four-byte Game Code, decode the expected text without any guest or host mutation, and fail closed to OCR when the connection, identity, address, pointer or decoder contract is not satisfied?",
+  "hypothesis": {
+    "statement": "With melonDS JIT disabled, its GDB stub enabled, a firewall blocking external inbound access, and a frozen per-Region binding, a read-only application client can obtain the expected dialogue on request without process injection or mutation and can route every rejected memory attempt to the existing OCR fallback.",
+    "falsification_criteria": [
+      "The expected four-byte Game Code at ARM9 mirror address 0x027FFE0C can mismatch while a dialogue-memory read is still approved.",
+      "A valid frozen dialogue transition cannot be decoded exactly from the configured bounded Region read.",
+      "The application client must issue memory/register writes, breakpoint/watchpoint or reset commands to obtain text.",
+      "An out-of-range or malformed pointer, transport/checksum failure or unsupported decoder produces approved text instead of an explicit failure or OCR fallback.",
+      "Using the client causes a reproducible emulator stop, material gameplay regression or network exposure that the documented loopback-only client and firewall operating control cannot acceptably contain."
+    ]
+  },
+  "registration": {
+    "status": "NOT_YET_PREREGISTERED",
+    "notes": "OR-E-0006 is registered before an actual-ROM run but is intentionally PLANNED/NON_GATE and not frozen, so this question is not yet preregistered for execution. The implementation slice is request-time bounded read plus exact Game Code/per-Region binding; timer polling, dedupe, ROM version/header CRC, mapping hashes and sentinels require later hardening or a separately frozen experiment."
+  },
+  "source_ids": [
+    "OR-S-0014",
+    "OR-S-0015",
+    "OR-S-0016",
+    "OR-S-0017",
+    "OR-S-0018",
+    "OR-S-0019",
+    "OR-S-0020",
+    "OR-S-0021",
+    "OR-S-0022",
+    "OR-S-0023",
+    "OR-S-0024",
+    "OR-S-0025",
+    "OR-S-0026",
+    "OR-S-0027",
+    "OR-S-0028",
+    "OR-S-0029"
+  ],
+  "experiment_ids": ["OR-E-0006"],
+  "decision_ids": [],
+  "constraints": [
+    "The current Phase remains Phase 0; Phase 12A is a forward PoC before Phase 13 and cannot bypass any earlier actual-game Gate.",
+    "Stock melonDS binds the GDB listener to INADDR_ANY and has no RSP authentication; the app fixes its client host to 127.0.0.1 but an OS firewall remains a required operating control.",
+    "melonDS GDB and JIT are mutually exclusive, and each CPU stub has one client slot that cannot be shared with a normal debugger.",
+    "Stock watchpoints are not a reliable event source as of the retrieval date; Phase 12A performs only one bounded read at each user request and does not claim continuous detection.",
+    "Dialogue addresses, pointer offsets, encoding and terminators are ROM-specific; no universal game-text extraction claim is allowed.",
+    "Game screenshots, dialogue bytes and decoded text remain LOCAL_ONLY until redistribution rights are verified."
+  ]
+}

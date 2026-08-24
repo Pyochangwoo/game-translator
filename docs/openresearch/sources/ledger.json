@@ -1,0 +1,919 @@
+{
+  "schema_version": "1.0.0",
+  "ledger_id": "OR-SOURCE-LEDGER-0001",
+  "entries": [
+    {
+      "source_id": "OR-S-0001",
+      "title": "Recommendation on Open Science",
+      "publisher": "UNESCO",
+      "url": "https://www.unesco.org/en/legal-affairs/recommendation-open-science",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "INTERNATIONAL_RECOMMENDATION",
+      "authority": "AUTHORITATIVE",
+      "supports_claims": [
+        "Open Science is an inclusive collection of practices rather than one fixed method.",
+        "Transparency, reproducibility, sharing, privacy and intellectual-property limits apply across the research lifecycle."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "The ledger stores a citation and paraphrased claims only; no page snapshot is redistributed."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "A stable citation is sufficient and redistribution rights for a full snapshot were not asserted."
+      }
+    },
+    {
+      "source_id": "OR-S-0002",
+      "title": "Open research",
+      "publisher": "UK Research and Innovation",
+      "url": "https://www.ukri.org/manage-your-award/good-research-resource-hub/open-research/",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "FUNDER_GUIDANCE",
+      "authority": "AUTHORITATIVE",
+      "supports_claims": [
+        "Open Research covers a range of practices throughout the research lifecycle.",
+        "Research outputs should be as open as possible while respecting ethical and legal restrictions."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "The ledger stores a citation and paraphrased claims only."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "No complete copy is needed for the project-local protocol."
+      }
+    },
+    {
+      "source_id": "OR-S-0003",
+      "title": "The FAIR Guiding Principles for scientific data management and stewardship",
+      "publisher": "Scientific Data",
+      "url": "https://doi.org/10.1038/sdata.2016.18",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "RESEARCH_PAPER",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "Research data and metadata should be findable, accessible, interoperable and reusable."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "The DOI and a short paraphrase are recorded without copying the article."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The DOI is the persistent identifier for this source."
+      }
+    },
+    {
+      "source_id": "OR-S-0004",
+      "title": "Welcome to Registrations and Preregistrations",
+      "publisher": "Center for Open Science",
+      "url": "https://help.osf.io/article/330-welcome-to-registrations",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PLATFORM_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "An OSF registration is a frozen project version and can support stronger external immutability than a mutable local Git checkout."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Only citation metadata and a paraphrased platform property are retained."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The project does not upload or mirror external documentation."
+      }
+    },
+    {
+      "source_id": "OR-S-0005",
+      "title": "FIPS 180-4 Secure Hash Standard",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "TECHNICAL_STANDARD",
+      "authority": "AUTHORITATIVE",
+      "supports_claims": [
+        "Secure message digests can be used to detect whether preserved evidence bytes have changed."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "The standard is cited; no local copy is included."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The official publication URL is recorded instead of a snapshot."
+      }
+    },
+    {
+      "source_id": "OR-S-0006",
+      "title": "OpenResearch Docs",
+      "publisher": "alphaXiv",
+      "url": "https://openresearch.sh/docs",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "OpenResearch is also the proper name of a specific experiment workbench, so the project-local protocol must not imply product compatibility."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "The product name and documentation URL are recorded only to disambiguate terminology."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "No product documentation is vendored into this repository."
+      }
+    },
+    {
+      "source_id": "OR-S-0007",
+      "title": "Chat Completions API reference",
+      "publisher": "OpenAI",
+      "url": "https://developers.openai.com/api/reference/resources/chat",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PLATFORM_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The official Chat Completions contract documents the portable request and response fields; provider extensions must be treated separately.",
+        "Requesting multiple choices increases generated work, while finish_reason can distinguish a length stop from a normal stop."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Only the official URL and paraphrased API behavior are recorded."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "Current API documentation is cited rather than copied into the repository."
+      }
+    },
+    {
+      "source_id": "OR-S-0008",
+      "title": "Latency optimization guide",
+      "publisher": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/guides/latency-optimization",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PLATFORM_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "Generated output length is usually the largest model-latency lever, while ordinary input-token reductions are often a smaller lever.",
+        "Streaming improves perceived latency and should be evaluated separately from end-to-end completion latency."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Only the official URL and short paraphrases are retained."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "No documentation snapshot is redistributed."
+      }
+    },
+    {
+      "source_id": "OR-S-0009",
+      "title": "YanoljaNEXT-Rosetta-4B-2511 model card",
+      "publisher": "Yanolja",
+      "url": "https://huggingface.co/yanolja/YanoljaNEXT-Rosetta-4B-2511",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The official Rosetta model card identifies a Gemma 3 4B-based translation model.",
+        "Its usage example supplies context, tone and glossary guidance in the system message and generates with max_new_tokens=64."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "The model card is cited without asserting model redistribution rights."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The upstream model card remains the canonical documentation."
+      }
+    },
+    {
+      "source_id": "OR-S-0010",
+      "title": "YanoljaNEXT-Rosetta-4B-2511 generation_config.json",
+      "publisher": "Yanolja",
+      "url": "https://huggingface.co/yanolja/YanoljaNEXT-Rosetta-4B-2511/blob/main/generation_config.json",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The official generation configuration declares do_sample=true, top_k=64, top_p=0.95, BOS token 2, EOS tokens 1 and 106, pad token 0, and hybrid cache implementation."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Only configuration facts needed to design experiments are paraphrased."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The official repository file is linked rather than vendored."
+      }
+    },
+    {
+      "source_id": "OR-S-0011",
+      "title": "YanoljaNEXT-Rosetta-4B-2511 chat_template.jinja",
+      "publisher": "Yanolja",
+      "url": "https://huggingface.co/yanolja/YanoljaNEXT-Rosetta-4B-2511/blob/main/chat_template.jinja",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The Transformers template begins with bos_token and serializes system, user and assistant content as instruction, source and translation turns."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "The ledger distinguishes this Transformers template from a GGUF-embedded template."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "Template contents are not copied into this registry."
+      }
+    },
+    {
+      "source_id": "OR-S-0012",
+      "title": "YanoljaNEXT-Rosetta-4B-2511-GGUF model card",
+      "publisher": "Yanolja",
+      "url": "https://huggingface.co/yanolja/YanoljaNEXT-Rosetta-4B-2511-GGUF",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The official GGUF repository distributes Q5_K_M and other quantizations.",
+        "Its Q5 example uses a 64-token limit, 4096-token context and temperature 0.7, and states that current llama.cpp applies the embedded chat template automatically."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "The official artifact family is cited without redistributing weights."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "Model weights and card content are not copied into the registry."
+      }
+    },
+    {
+      "source_id": "OR-S-0013",
+      "title": "llama.cpp HTTP server documentation",
+      "publisher": "ggml-org",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The official llama-server documentation defines an OpenAI-compatible chat completions endpoint, health and runtime-inspection endpoints, Jinja chat-template support and sampling options.",
+        "It documents prompt-cache controls including cache_prompt and cache-reuse, which require controlled measurement before adoption."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Only the canonical documentation URL and paraphrased capabilities are recorded."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "No upstream README snapshot is included."
+      }
+    },
+    {
+      "source_id": "OR-S-0014",
+      "title": "melonDS 1.1 release",
+      "publisher": "melonDS project",
+      "url": "https://github.com/melonDS-emu/melonDS/releases/tag/1.1",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "melonDS 1.1 is the latest stable release published before the retrieval date and is the preferred Phase 12A compatibility target."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Only release metadata and a compatibility claim are retained."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The upstream release page is the canonical source."
+      }
+    },
+    {
+      "source_id": "OR-S-0015",
+      "title": "melonDS 1.0rc release",
+      "publisher": "melonDS project",
+      "url": "https://github.com/melonDS-emu/melonDS/releases/tag/1.0rc",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The 1.0 release-candidate notes announce the initial GDB remote debugging support, establishing the 1.0 family as the minimum supported line."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Only release metadata and a paraphrased feature statement are retained."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The upstream release page is cited rather than copied."
+      }
+    },
+    {
+      "source_id": "OR-S-0016",
+      "title": "melonDS 0.9.5 top-level CMake configuration",
+      "publisher": "melonDS project",
+      "url": "https://raw.githubusercontent.com/melonDS-emu/melonDS/0.9.5/CMakeLists.txt",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The 0.9.5 build definition predates and does not include the later GDB-stub build option, so Phase 12A does not support that release."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "The project cites a versioned source file without vendoring it."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The exact upstream tag URL is sufficient for review."
+      }
+    },
+    {
+      "source_id": "OR-S-0017",
+      "title": "melonDS Qt/SDL GDB configuration defaults",
+      "publisher": "melonDS project",
+      "url": "https://raw.githubusercontent.com/melonDS-emu/melonDS/d3cd6164deb1f217d4b262d18af3ef9b97e536c8/src/frontend/qt_sdl/Config.cpp",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The frontend configuration defines ARM9 port 3333, ARM7 port 3334 and BreakOnStartup false as defaults."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Only configuration facts from a pinned upstream commit are paraphrased."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The pinned upstream source URL is retained instead of a snapshot."
+      }
+    },
+    {
+      "source_id": "OR-S-0018",
+      "title": "melonDS emulation settings dialog GDB/JIT constraints",
+      "publisher": "melonDS project",
+      "url": "https://raw.githubusercontent.com/melonDS-emu/melonDS/d3cd6164deb1f217d4b262d18af3ef9b97e536c8/src/frontend/qt_sdl/EmuSettingsDialog.cpp",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The stock settings UI treats JIT and GDB as mutually exclusive, so the PoC requires JIT off when GDB is enabled."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "A behavior of the pinned upstream UI source is paraphrased."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "No source snapshot is redistributed."
+      }
+    },
+    {
+      "source_id": "OR-S-0019",
+      "title": "melonDS ARM GDB-stub integration",
+      "publisher": "melonDS project",
+      "url": "https://raw.githubusercontent.com/melonDS-emu/melonDS/d3cd6164deb1f217d4b262d18af3ef9b97e536c8/src/ARM.cpp",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The ARM core supplies guest-memory read callbacks to the GDB stub and excludes the GDB path when JIT is active."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "The ledger records only interface facts from a pinned primary source file."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The pinned upstream file remains the review source."
+      }
+    },
+    {
+      "source_id": "OR-S-0020",
+      "title": "melonDS GDB command handlers",
+      "publisher": "melonDS project",
+      "url": "https://raw.githubusercontent.com/melonDS-emu/melonDS/d3cd6164deb1f217d4b262d18af3ef9b97e536c8/src/debug/GdbCmds.cpp",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The stock stub implements the RSP m memory-read command together with mutation and execution-control commands, so the app must expose a stricter read-only surface.",
+        "qSupported advertises packet and target-description capabilities but the source leaves qXfer memory-map support unimplemented.",
+        "The handler accepts watchpoint packet kinds even though the stock runtime does not provide a reliable dialogue-change trigger."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Command behavior is paraphrased from a pinned upstream source file."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "No upstream source is copied into the registry."
+      }
+    },
+    {
+      "source_id": "OR-S-0021",
+      "title": "melonDS GDB socket server implementation",
+      "publisher": "melonDS project",
+      "url": "https://raw.githubusercontent.com/melonDS-emu/melonDS/d3cd6164deb1f217d4b262d18af3ef9b97e536c8/src/debug/GdbStub.cpp",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The stock server binds its listening socket with INADDR_ANY rather than loopback-only.",
+        "The implementation accepts one active client per CPU stub and contains no protocol authentication stage before RSP packet processing."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Security-relevant behavior is paraphrased from a pinned primary source."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The exact upstream source URL is recorded for audit."
+      }
+    },
+    {
+      "source_id": "OR-S-0022",
+      "title": "melonDS GDB Remote Serial Protocol framing",
+      "publisher": "melonDS project",
+      "url": "https://raw.githubusercontent.com/melonDS-emu/melonDS/d3cd6164deb1f217d4b262d18af3ef9b97e536c8/src/debug/GdbProto.cpp",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The protocol implementation validates framed packet checksums and supports acknowledgment and no-ack operation.",
+        "Acknowledged responses can wait and retry, supporting an immediate no-ack transition for the real-time client."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Only protocol behavior needed by the client design is paraphrased."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "No source snapshot is stored."
+      }
+    },
+    {
+      "source_id": "OR-S-0023",
+      "title": "melonDS NDS memory implementation",
+      "publisher": "melonDS project",
+      "url": "https://raw.githubusercontent.com/melonDS-emu/melonDS/d3cd6164deb1f217d4b262d18af3ef9b97e536c8/src/NDS.cpp",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The emulator implements 4 MiB DS main RAM and 16 MiB DSi main RAM address masking, which grounds the Phase 12A canonical read allowlists.",
+        "Direct boot copies the NDS header to the ARM9-visible 0x027FFE00 area, supporting a narrowly bounded identity probe."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Memory-map facts are paraphrased from a pinned upstream implementation."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The pinned source URL is used for review without redistribution."
+      }
+    },
+    {
+      "source_id": "OR-S-0024",
+      "title": "melonDS Nintendo DS ROM header structure",
+      "publisher": "melonDS project",
+      "url": "https://raw.githubusercontent.com/melonDS-emu/melonDS/d3cd6164deb1f217d4b262d18af3ef9b97e536c8/src/NDS_Header.h",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The NDS header model places the four-byte GameCode at header offset 0x0C and also exposes ROMVersion and HeaderCRC16; with the direct-boot mirror this grounds the exact Game Code probe at 0x027FFE0C."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Only field layout facts and their profile-selection purpose are retained."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "No local source copy is needed."
+      }
+    },
+    {
+      "source_id": "OR-S-0025",
+      "title": "melonDS core build definition",
+      "publisher": "melonDS project",
+      "url": "https://raw.githubusercontent.com/melonDS-emu/melonDS/d3cd6164deb1f217d4b262d18af3ef9b97e536c8/src/CMakeLists.txt",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The core is built as a static C++ library for in-process frontend composition; it is not a documented stable out-of-process ABI or host IPC contract."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "The build architecture is paraphrased without copying the file."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The pinned upstream file is the canonical review source."
+      }
+    },
+    {
+      "source_id": "OR-S-0026",
+      "title": "melonDS pull request 1671: Lua scripting engine",
+      "publisher": "melonDS project",
+      "url": "https://github.com/melonDS-emu/melonDS/pull/1671",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The upstream Lua scripting proposal remains open and unmerged as of retrieval, so stock melonDS 1.1 has no supported Lua API for this PoC."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Only pull-request state and its architectural implication are recorded."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "Pull-request state is cited at the retrieval date and may change later."
+      }
+    },
+    {
+      "source_id": "OR-S-0027",
+      "title": "melonDS pull request 2424: ARM9/ARM7 GDB watchpoint fixes",
+      "publisher": "melonDS project",
+      "url": "https://github.com/melonDS-emu/melonDS/pull/2424",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The upstream watchpoint-trigger fix remains open and unmerged as of retrieval, so the stock/current default path cannot use watchpoints as a reliable dialogue event source."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Only pull-request state and the conservative polling consequence are recorded."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "Pull-request state is time-sensitive and no snapshot is redistributed."
+      }
+    },
+    {
+      "source_id": "OR-S-0028",
+      "title": "melonDS commit 82fdbc7: reduce advertised GDB packet size",
+      "publisher": "melonDS project",
+      "url": "https://github.com/melonDS-emu/melonDS/commit/82fdbc7",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The upstream packet-size correction postdates stable 1.1 and motivates a conservative application-side 256-byte memory-read chunk cap across supported versions."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "The fix and its compatibility implication are paraphrased."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The immutable upstream commit URL is recorded."
+      }
+    },
+    {
+      "source_id": "OR-S-0029",
+      "title": "GDB Remote Serial Protocol packets",
+      "publisher": "GNU Project",
+      "url": "https://www.sourceware.org/gdb/current/onlinedocs/gdb.html/Packets.html",
+      "retrieved_on": "2026-08-22",
+      "source_kind": "TECHNICAL_STANDARD",
+      "authority": "AUTHORITATIVE",
+      "supports_claims": [
+        "The official protocol documentation defines m as a memory-read packet, M/X as memory writes, P as register write, Z/z as breakpoint or watchpoint operations, c as continue and D as detach.",
+        "The protocol documents qSupported and QStartNoAckMode capability negotiation used by the bounded client handshake."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Only packet semantics are paraphrased; no documentation is copied."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The current official GDB manual URL is retained."
+      }
+    },
+    {
+      "source_id": "OR-S-0030",
+      "title": "Qt for Python: pyside6-deploy",
+      "publisher": "The Qt Company",
+      "url": "https://doc.qt.io/qtforpython-6/deployment/deployment-pyside6-deploy.html",
+      "retrieved_on": "2026-08-24",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "AUTHORITATIVE",
+      "supports_claims": [
+        "pyside6-deploy wraps Nuitka, stores reusable settings in pysidedeploy.spec and supports onefile and standalone deployment modes.",
+        "Windows deployment analysis requires dumpbin from the MSVC toolchain."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Only deployment behavior is paraphrased from official Qt documentation."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The current official documentation URL is retained without redistribution."
+      }
+    },
+    {
+      "source_id": "OR-S-0031",
+      "title": "Nuitka User Manual",
+      "publisher": "Nuitka project",
+      "url": "https://nuitka.net/doc/user-manual",
+      "retrieved_on": "2026-08-24",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "Nuitka recommends validating standalone mode before onefile and provides explicit package-data inclusion controls.",
+        "Executables and native libraries require dependency-aware handling rather than being treated as ordinary data files."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "The ledger paraphrases packaging behavior and does not copy the manual."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The upstream manual remains the review source."
+      }
+    },
+    {
+      "source_id": "OR-S-0032",
+      "title": "Inno Setup PrivilegesRequired directive",
+      "publisher": "JR Software",
+      "url": "https://jrsoftware.org/ishelp/topic_setup_privilegesrequired.htm",
+      "retrieved_on": "2026-08-24",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "AUTHORITATIVE",
+      "supports_claims": [
+        "PrivilegesRequired=lowest creates a non-administrative installer suitable for per-user application locations."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Only the installer directive semantics are paraphrased."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "No documentation snapshot is stored."
+      }
+    },
+    {
+      "source_id": "OR-S-0033",
+      "title": "Inno Setup UninstallDelete section",
+      "publisher": "JR Software",
+      "url": "https://jrsoftware.org/ishelp/topic_uninstalldeletesection.htm",
+      "retrieved_on": "2026-08-24",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "AUTHORITATIVE",
+      "supports_claims": [
+        "The installer documentation warns that recursive uninstall deletion entries must be used with extreme care, supporting preservation of user data by default."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "The source is cited for safe uninstall behavior only."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The official help page is retained as the source."
+      }
+    },
+    {
+      "source_id": "OR-S-0034",
+      "title": "SignTool",
+      "publisher": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/seccrypto/signtool",
+      "retrieved_on": "2026-08-24",
+      "source_kind": "PLATFORM_DOCUMENTATION",
+      "authority": "AUTHORITATIVE",
+      "supports_claims": [
+        "SignTool signs and verifies Windows files and current signing commands require an explicit file digest algorithm such as SHA-256."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Only command requirements are paraphrased from Microsoft documentation."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The live official documentation is cited without a local copy."
+      }
+    },
+    {
+      "source_id": "OR-S-0035",
+      "title": "PaddleOCR OCR pipeline usage",
+      "publisher": "PaddlePaddle project",
+      "url": "https://www.paddleocr.ai/main/en/version3.x/pipeline_usage/OCR.html",
+      "retrieved_on": "2026-08-24",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "PaddleOCR accepts explicit text detection and recognition model directories and otherwise can obtain official models by model name.",
+        "An offline package must pass installed model directories rather than depend on an existing user cache."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "API behavior is paraphrased; the documentation is not redistributed."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The official current usage page remains the source."
+      }
+    },
+    {
+      "source_id": "OR-S-0036",
+      "title": "PaddleOCR repository and license",
+      "publisher": "PaddlePaddle project",
+      "url": "https://github.com/PaddlePaddle/PaddleOCR",
+      "retrieved_on": "2026-08-24",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "The PaddleOCR project declares the Apache-2.0 license, while a distributor must still ship the applicable license and notices for bundled assets."
+      ],
+      "license": {
+        "status": "OPEN_LICENSE",
+        "spdx_expression": "Apache-2.0",
+        "notes": "The repository license is recorded; component-specific model metadata is still audited at staging time."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "No repository content is copied into OPENRESEARCH."
+      }
+    },
+    {
+      "source_id": "OR-S-0037",
+      "title": "QStandardPaths",
+      "publisher": "The Qt Company",
+      "url": "https://doc.qt.io/qt-6/qstandardpaths.html",
+      "retrieved_on": "2026-08-24",
+      "source_kind": "PLATFORM_DOCUMENTATION",
+      "authority": "AUTHORITATIVE",
+      "supports_claims": [
+        "Qt distinguishes application-local writable data locations from installed executable resources, supporting the existing LocalAppData boundary."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Only platform path semantics are paraphrased."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "No documentation snapshot is stored."
+      }
+    },
+    {
+      "source_id": "OR-S-0038",
+      "title": "llama.cpp releases",
+      "publisher": "ggml-org",
+      "url": "https://github.com/ggml-org/llama.cpp/releases",
+      "retrieved_on": "2026-08-24",
+      "source_kind": "PRODUCT_DOCUMENTATION",
+      "authority": "PRIMARY",
+      "supports_claims": [
+        "llama.cpp publishes platform-specific release artifacts and checksums, so a Windows runtime component can be pinned independently from a GGUF model."
+      ],
+      "license": {
+        "status": "OPEN_LICENSE",
+        "spdx_expression": "MIT",
+        "notes": "Runtime licensing does not establish redistribution rights for a separately sourced GGUF model."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "Release binaries are not stored in the research registry."
+      }
+    },
+    {
+      "source_id": "OR-S-0039",
+      "title": "Latest supported Visual C++ Redistributable downloads",
+      "publisher": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+      "retrieved_on": "2026-08-24",
+      "source_kind": "PLATFORM_DOCUMENTATION",
+      "authority": "AUTHORITATIVE",
+      "supports_claims": [
+        "The installed Visual C++ Redistributable must be at least as recent as the MSVC build tools used for the application, and the distributable input must be versioned at release build time."
+      ],
+      "license": {
+        "status": "NOASSERTION",
+        "spdx_expression": null,
+        "notes": "Redistribution rights and the exact binary version remain release inputs, not assumptions from this citation."
+      },
+      "snapshot": {
+        "stored": false,
+        "path": null,
+        "sha256": null,
+        "reason": "The Microsoft documentation URL is retained without copying its content."
+      }
+    }
+  ]
+}

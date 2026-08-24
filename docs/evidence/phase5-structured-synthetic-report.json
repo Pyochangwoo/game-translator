@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-08-18T13:25:43.896091+00:00",
+  "classification": "SYNTHETIC_NON_GATE",
+  "model_inference": false,
+  "phase_5_actual_model_gate": "NOT_EVALUATED",
+  "environment": {
+    "platform": "Windows-10-10.0.22631-SP0",
+    "python": "3.11.16",
+    "pydantic": "2.13.4",
+    "httpx": "0.28.1"
+  },
+  "inputs": {
+    "dialogues_path": "tests/fixtures/dialogues.json",
+    "dialogues_sha256": "7a11264ad5acc9f6b0e220c7e23b4ffac3f99de1aeb542d700a709d8c62bdf89",
+    "dialogues_schema_sha256": "d94dd5556f37610f34502e1295d9c5dc594c12a86e656573e52bd42c65a89b52",
+    "fixture_set_lock_sha256": "c50287af2db954725c88f5825aaaae65a3a8ded5470766e703891a2fddf54195",
+    "fixture_set_fingerprint": "2b2586a0b373fc814b66324cc42fb77b8723615fae6806daad568bbc4df54042"
+  },
+  "implementation_files": {
+    "tools/evaluate_phase5_structured.py": "35374721aa89a6ac78d5604e2460c9e8812dc5b3de07da452f19361c8529f405",
+    "src/game_translator/domain/translation.py": "3418314931bbd6e7a436ad0a06a671dc96c1f43bb6d9ead079378df9623a1ad7",
+    "src/game_translator/application/translation_validation.py": "bbcd5767ad6df8f43baa7f92405daa21c5d2c0d8250106579103d37856980da0",
+    "src/game_translator/application/use_cases/translate_structured.py": "350599ae935a54c444a582f08f94e3b112495e89a3011c014b0571f873e027a5",
+    "src/game_translator/infrastructure/ai/structured_codec.py": "15cc39956c2e87eff9cba30dfa750945a5b1facf4b19d3c42f8b65357e0f0e9e",
+    "src/game_translator/evaluation/phase5_replay.py": "274c718a6e033aef32d2ee12dc2eac107c4c4ea43364c0b9da7045ac68743bbe"
+  },
+  "replay_contract": {
+    "modes_per_stage": [
+      "valid_first_pass",
+      "malformed_then_single_repair",
+      "malformed_twice_fail_closed"
+    ],
+    "stream_chunks_per_valid_response_minimum": 3,
+    "actual_model_translation_quality_evaluated": false
+  },
+  "results": {
+    "classification": "SYNTHETIC_NON_GATE",
+    "model_inference": false,
+    "phase_5_actual_model_gate": "NOT_EVALUATED",
+    "case_count": 104,
+    "stage1_first_pass_successes": 104,
+    "stage2_first_pass_successes": 104,
+    "stage1_repair_successes": 104,
+    "stage2_repair_successes": 104,
+    "stage1_final_invalid": 104,
+    "stage2_final_invalid": 104,
+    "invalid_overlay_commits": 0,
+    "invalid_database_commits": 0,
+    "gate_eligible": false,
+    "phase_gate_passed": null
+  }
+}

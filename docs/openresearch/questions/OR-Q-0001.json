@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "question_id": "OR-Q-0001",
+  "title": "Rosetta one-sentence translation option baseline",
+  "status": "ACTIVE",
+  "created_on": "2026-08-22",
+  "phase_scope": [5, 6, 15],
+  "requirement_ids": ["AI-002", "AI-007", "OPENR-002", "OPENR-005"],
+  "research_question": "Which OpenAI-compatible and provider-specific generation options improve warm one-sentence Korean game translation latency without violating the frozen quality and completion rules?",
+  "hypothesis": {
+    "statement": "The portable baseline stream=true, n=1, temperature=0.7 and max_completion_tokens=64 is compatible with Rosetta plain translation and will remain competitive after controlled actual-game comparison.",
+    "falsification_criteria": [
+      "A controlled eligible comparison finds a faster configuration that meets the same translation-quality and completion criteria.",
+      "The baseline fails the frozen latency, completion or translation-quality criteria on representative actual-game inputs."
+    ]
+  },
+  "registration": {
+    "status": "NOT_YET_PREREGISTERED",
+    "notes": "The historical 96-request smoke predates this protocol and cannot preregister or answer the question; a new controlled manifest is required."
+  },
+  "source_ids": [],
+  "experiment_ids": ["OR-E-0001"],
+  "decision_ids": [],
+  "constraints": [
+    "Change temperature or top_p independently rather than changing both in one comparison.",
+    "Separate portable OpenAI-compatible fields from llama.cpp provider extensions.",
+    "Do not claim a 700 ms end-to-end result until raw actual-game capture-to-overlay samples exist."
+  ]
+}

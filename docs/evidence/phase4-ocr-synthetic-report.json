@@ -1,0 +1,1800 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-08-18T08:17:05.105405+00:00",
+  "classification": "SYNTHETIC_NON_GATE",
+  "model_inference": true,
+  "phase_4_actual_game_gate": "NOT_EVALUATED",
+  "environment": {
+    "platform": "Windows-10-10.0.22631-SP0",
+    "windows": [
+      "10",
+      "10.0.22631",
+      "SP0",
+      "Multiprocessor Free"
+    ],
+    "cpu": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD",
+    "system_ram_bytes": 51455414272,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 3060",
+        "memory_mb": 12288,
+        "driver": "591.86"
+      },
+      {
+        "name": "NVIDIA GeForce RTX 4070 SUPER",
+        "memory_mb": 12282,
+        "driver": "591.86"
+      }
+    ],
+    "python": "3.11.16",
+    "paddle": "3.3.1",
+    "paddleocr": "3.7.0",
+    "paddlex": "3.7.2",
+    "opencv": "4.10.0",
+    "numpy": "2.3.5",
+    "device": "cpu",
+    "cuda": null,
+    "cudnn": null
+  },
+  "implementation": {
+    "repository_base_revision": "189091ce7dff8a8edcdd9d34e1056d41f0e52b0d",
+    "files": {
+      "tools/benchmark_phase4_ocr.py": "034d41f218567fe6477317012a2de2984077327d44dbbd765d34c27724de9f6d",
+      "src/game_translator/domain/ocr.py": "a2860629a466753cd0174e3679548414de751b4082d035ef55ee38129fda7f25",
+      "src/game_translator/application/ocr_text.py": "c47d6466df4008d0c08ad8e84dbe6c3cfd9599af2425d35b10e70a1b09a51d69",
+      "src/game_translator/application/use_cases/recognize_text.py": "15f7579b0d7e6ef459b53539c4e80692717b66f9455c1ba2a0bae22951ce0787",
+      "src/game_translator/infrastructure/ocr/__init__.py": "f665d1caf7deb54a87972f769cb15d5a0f4e0dc3f342945c801ccc969844f5af",
+      "src/game_translator/infrastructure/ocr/benchmark.py": "d7f658770c9cffd907609007ba4ea829339005ba9861581633bff892dda1ae69",
+      "src/game_translator/infrastructure/ocr/capabilities.py": "1fb08f8d2900035c0f9d78a18946e63a4126db6098309b4e1f1ded04677ef658",
+      "src/game_translator/infrastructure/ocr/factory.py": "d4ef090085a91359e7502c5410054dd153b82817a25a223dae552165efdf7744",
+      "src/game_translator/infrastructure/ocr/fallback.py": "24ee3562603b505d5377535116647a8f559e2e8d91155de9c9b88887f2e3966f",
+      "src/game_translator/infrastructure/ocr/paddle.py": "d54a33ea906a75f651aacf22599fc109e9a89d6de53b0df29349ac92174607b9",
+      "src/game_translator/infrastructure/ocr/preprocess.py": "7fa902061549950f311ad2e4db5fceb3071a27e12fe410ffa10e2f9e8fd8bfbd"
+    },
+    "python_executable": "D:\\edu_translate\\.venv\\Scripts\\python.exe"
+  },
+  "input": {
+    "path": "tests/assets/synthetic_dialogue_ocr_input.png",
+    "sha256": "95464d55c2f8fd8f37762b756ee77cdd520949c77665824fa130f9f8103fbb7f",
+    "client_size": {
+      "width": 1280,
+      "height": 720
+    },
+    "dpi": 96,
+    "region": [
+      90,
+      470,
+      1100,
+      115
+    ],
+    "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close."
+  },
+  "configuration": {
+    "samples": 100,
+    "warmups": 3,
+    "preprocess": {
+      "scale": 1.5,
+      "grayscale": false,
+      "confidence_threshold": 0.2
+    },
+    "provider": {
+      "engine": "paddle_static",
+      "device": "cpu",
+      "enable_mkldnn": false
+    },
+    "fixture_binding": {
+      "applicable": false,
+      "reason": "synthetic input is not a frozen actual-game fixture",
+      "fixture_set_sha256": null,
+      "schema_sha256": null
+    }
+  },
+  "benchmark": {
+    "small": {
+      "model": "PP-OCRv6-small",
+      "model_evidence": {
+        "detection": {
+          "name": "PP-OCRv6_small_det",
+          "directory_sha256": "73acf28c73037f40ed9107d429eaf6d06eb823be2c0dd24c52333e2d8092e652"
+        },
+        "recognition": {
+          "name": "PP-OCRv6_small_rec",
+          "directory_sha256": "fd0a53dd8c24c5f436d13514b3229d44578547e79852428c7990e227b5889581"
+        }
+      },
+      "warmups": [
+        {
+          "text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 2.1089,
+          "ocr_ms": 884.9229,
+          "model_load_ms": 847.9445
+        },
+        {
+          "text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1889,
+          "ocr_ms": 819.1968,
+          "model_load_ms": 0.0
+        },
+        {
+          "text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.4016,
+          "ocr_ms": 824.4492,
+          "model_load_ms": 0.0
+        }
+      ],
+      "summary": {
+        "scope": "SYNTHETIC_NON_GATE",
+        "sample_count": 100,
+        "warm_up_count": 3,
+        "exact_match_count": 100,
+        "exact_match_rate": 1.0,
+        "failure_count": 0,
+        "nearest_rank_p95_ms": 855.0953,
+        "exact_match_target": 0.95,
+        "p95_target_ms": 350.0,
+        "quality_target_met": true,
+        "latency_target_met": false,
+        "gate_eligible": false,
+        "gate_ineligibility_reasons": [
+          "scope is not the frozen actual-game fixture set"
+        ],
+        "phase_gate_passed": null
+      },
+      "samples": [
+        {
+          "sample_id": "small-000",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.4561,
+          "ocr_ms": 864.8048,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-001",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1765,
+          "ocr_ms": 839.8892,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-002",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.9884,
+          "ocr_ms": 840.6975,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-003",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.9101,
+          "ocr_ms": 818.9984,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-004",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8606,
+          "ocr_ms": 832.9588,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-005",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.0822,
+          "ocr_ms": 827.7179,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-006",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1562,
+          "ocr_ms": 802.2616,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-007",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1422,
+          "ocr_ms": 811.709,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-008",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.0971,
+          "ocr_ms": 816.8937,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-009",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.987,
+          "ocr_ms": 823.883,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-010",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1847,
+          "ocr_ms": 811.6449,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-011",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.2149,
+          "ocr_ms": 824.0728,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-012",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.2204,
+          "ocr_ms": 819.601,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-013",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1884,
+          "ocr_ms": 832.8377,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-014",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.0144,
+          "ocr_ms": 834.4623,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-015",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.9649,
+          "ocr_ms": 817.5453,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-016",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1951,
+          "ocr_ms": 821.6073,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-017",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1948,
+          "ocr_ms": 822.1916,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-018",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.2926,
+          "ocr_ms": 825.8643,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-019",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1737,
+          "ocr_ms": 852.1919,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-020",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1949,
+          "ocr_ms": 833.487,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-021",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1692,
+          "ocr_ms": 806.8697,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-022",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1351,
+          "ocr_ms": 822.0357,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-023",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.251,
+          "ocr_ms": 820.234,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-024",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1161,
+          "ocr_ms": 829.1119,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-025",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.2056,
+          "ocr_ms": 809.9697,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-026",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1269,
+          "ocr_ms": 810.0428,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-027",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.0655,
+          "ocr_ms": 826.3781,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-028",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.2197,
+          "ocr_ms": 853.8756,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-029",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1603,
+          "ocr_ms": 817.2152,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-030",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.2524,
+          "ocr_ms": 825.7714,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-031",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8723,
+          "ocr_ms": 828.55,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-032",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.0981,
+          "ocr_ms": 876.8064,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-033",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.2889,
+          "ocr_ms": 850.6736,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-034",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.2958,
+          "ocr_ms": 821.5966,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-035",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.2347,
+          "ocr_ms": 832.6841,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-036",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.281,
+          "ocr_ms": 827.4016,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-037",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.126,
+          "ocr_ms": 821.7027,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-038",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.2558,
+          "ocr_ms": 813.03,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-039",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.2606,
+          "ocr_ms": 856.2369,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-040",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1792,
+          "ocr_ms": 790.1913,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-041",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.0488,
+          "ocr_ms": 808.6191,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-042",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1944,
+          "ocr_ms": 813.7967,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-043",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.2344,
+          "ocr_ms": 794.7865,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-044",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.0643,
+          "ocr_ms": 818.9729,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-045",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.222,
+          "ocr_ms": 823.2357,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-046",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.2467,
+          "ocr_ms": 812.8791,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-047",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8437,
+          "ocr_ms": 798.5629,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-048",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.139,
+          "ocr_ms": 804.188,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-049",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.9137,
+          "ocr_ms": 826.8095,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-050",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1683,
+          "ocr_ms": 809.0669,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-051",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.944,
+          "ocr_ms": 826.4906,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-052",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.0433,
+          "ocr_ms": 837.275,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-053",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8583,
+          "ocr_ms": 821.8032,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-054",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8445,
+          "ocr_ms": 819.2048,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-055",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.224,
+          "ocr_ms": 823.1152,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-056",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7313,
+          "ocr_ms": 812.8524,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-057",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7914,
+          "ocr_ms": 824.5636,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-058",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.9084,
+          "ocr_ms": 817.5481,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-059",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.0119,
+          "ocr_ms": 819.5611,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-060",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8889,
+          "ocr_ms": 826.4472,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-061",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6984,
+          "ocr_ms": 813.6403,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-062",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1271,
+          "ocr_ms": 819.4001,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-063",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.0798,
+          "ocr_ms": 798.765,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-064",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8138,
+          "ocr_ms": 815.7097,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-065",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7343,
+          "ocr_ms": 807.4609,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-066",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7616,
+          "ocr_ms": 834.655,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-067",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7373,
+          "ocr_ms": 833.0953,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-068",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7727,
+          "ocr_ms": 817.5288,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-069",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8924,
+          "ocr_ms": 820.772,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-070",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.0958,
+          "ocr_ms": 813.378,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-071",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7308,
+          "ocr_ms": 829.7715,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-072",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7653,
+          "ocr_ms": 794.1225,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-073",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1496,
+          "ocr_ms": 816.5756,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-074",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6659,
+          "ocr_ms": 863.3648,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-075",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8506,
+          "ocr_ms": 824.1392,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-076",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.9187,
+          "ocr_ms": 809.478,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-077",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8686,
+          "ocr_ms": 807.6813,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-078",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.0667,
+          "ocr_ms": 831.7175,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-079",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6969,
+          "ocr_ms": 820.6907,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-080",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7135,
+          "ocr_ms": 836.7315,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-081",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6758,
+          "ocr_ms": 817.8461,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-082",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7684,
+          "ocr_ms": 801.6677,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-083",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7048,
+          "ocr_ms": 834.8722,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-084",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1369,
+          "ocr_ms": 823.973,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-085",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6555,
+          "ocr_ms": 814.4851,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-086",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8172,
+          "ocr_ms": 811.6161,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-087",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1188,
+          "ocr_ms": 821.6777,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-088",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.851,
+          "ocr_ms": 823.5029,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-089",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8027,
+          "ocr_ms": 814.9505,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-090",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6603,
+          "ocr_ms": 836.0092,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-091",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7553,
+          "ocr_ms": 833.6004,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-092",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7628,
+          "ocr_ms": 817.4749,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-093",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6397,
+          "ocr_ms": 801.6745,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-094",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7272,
+          "ocr_ms": 821.0962,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-095",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8874,
+          "ocr_ms": 794.9806,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-096",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.9013,
+          "ocr_ms": 844.6297,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-097",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8579,
+          "ocr_ms": 837.8333,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-098",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8663,
+          "ocr_ms": 858.4017,
+          "error_code": null
+        },
+        {
+          "sample_id": "small-099",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7819,
+          "ocr_ms": 818.0176,
+          "error_code": null
+        }
+      ]
+    },
+    "tiny": {
+      "model": "PP-OCRv6-tiny",
+      "model_evidence": {
+        "detection": {
+          "name": "PP-OCRv6_tiny_det",
+          "directory_sha256": "4052a842d1e9e0970524624a963583279e6ab70d739f2c7d460fe91d1eb94242"
+        },
+        "recognition": {
+          "name": "PP-OCRv6_tiny_rec",
+          "directory_sha256": "02f9c90471a0568e0bf1cc9c672bc591dde70b985359b7cdd77b4d865629c009"
+        }
+      },
+      "warmups": [
+        {
+          "text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8799,
+          "ocr_ms": 343.2855,
+          "model_load_ms": 506.4732
+        },
+        {
+          "text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1779,
+          "ocr_ms": 312.898,
+          "model_load_ms": 0.0
+        },
+        {
+          "text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7273,
+          "ocr_ms": 291.3945,
+          "model_load_ms": 0.0
+        }
+      ],
+      "summary": {
+        "scope": "SYNTHETIC_NON_GATE",
+        "sample_count": 100,
+        "warm_up_count": 3,
+        "exact_match_count": 100,
+        "exact_match_rate": 1.0,
+        "failure_count": 0,
+        "nearest_rank_p95_ms": 329.1272,
+        "exact_match_target": 0.95,
+        "p95_target_ms": 350.0,
+        "quality_target_met": true,
+        "latency_target_met": true,
+        "gate_eligible": false,
+        "gate_ineligibility_reasons": [
+          "scope is not the frozen actual-game fixture set"
+        ],
+        "phase_gate_passed": null
+      },
+      "samples": [
+        {
+          "sample_id": "tiny-000",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8123,
+          "ocr_ms": 307.289,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-001",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1272,
+          "ocr_ms": 307.1996,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-002",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8863,
+          "ocr_ms": 306.3359,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-003",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8032,
+          "ocr_ms": 306.7248,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-004",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7673,
+          "ocr_ms": 308.8593,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-005",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7029,
+          "ocr_ms": 304.5498,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-006",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8046,
+          "ocr_ms": 314.2403,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-007",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7829,
+          "ocr_ms": 305.5841,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-008",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7275,
+          "ocr_ms": 308.7385,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-009",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.5984,
+          "ocr_ms": 292.052,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-010",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.786,
+          "ocr_ms": 324.2866,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-011",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6976,
+          "ocr_ms": 310.2719,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-012",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.636,
+          "ocr_ms": 297.0007,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-013",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.9659,
+          "ocr_ms": 322.8882,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-014",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.9224,
+          "ocr_ms": 301.7463,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-015",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7595,
+          "ocr_ms": 312.6179,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-016",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6365,
+          "ocr_ms": 318.7185,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-017",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7421,
+          "ocr_ms": 296.7619,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-018",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.0785,
+          "ocr_ms": 304.5119,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-019",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7024,
+          "ocr_ms": 321.7015,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-020",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8394,
+          "ocr_ms": 304.1604,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-021",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.32,
+          "ocr_ms": 289.8686,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-022",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7481,
+          "ocr_ms": 321.5812,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-023",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.81,
+          "ocr_ms": 304.0725,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-024",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7795,
+          "ocr_ms": 296.8698,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-025",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.005,
+          "ocr_ms": 305.4788,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-026",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.9767,
+          "ocr_ms": 328.8958,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-027",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7365,
+          "ocr_ms": 358.5569,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-028",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7462,
+          "ocr_ms": 301.7403,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-029",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.775,
+          "ocr_ms": 307.5949,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-030",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1368,
+          "ocr_ms": 310.2084,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-031",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7769,
+          "ocr_ms": 295.5557,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-032",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7211,
+          "ocr_ms": 302.5853,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-033",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.5813,
+          "ocr_ms": 311.8157,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-034",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.732,
+          "ocr_ms": 297.6437,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-035",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.2498,
+          "ocr_ms": 317.9506,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-036",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7198,
+          "ocr_ms": 302.9073,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-037",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6932,
+          "ocr_ms": 320.1326,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-038",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1416,
+          "ocr_ms": 304.529,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-039",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.81,
+          "ocr_ms": 307.9722,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-040",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8006,
+          "ocr_ms": 315.0305,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-041",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1218,
+          "ocr_ms": 295.1521,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-042",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6472,
+          "ocr_ms": 328.48,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-043",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6975,
+          "ocr_ms": 294.277,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-044",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.732,
+          "ocr_ms": 299.5575,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-045",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7947,
+          "ocr_ms": 300.0807,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-046",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7173,
+          "ocr_ms": 312.398,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-047",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6331,
+          "ocr_ms": 297.0639,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-048",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6301,
+          "ocr_ms": 299.8865,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-049",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.723,
+          "ocr_ms": 308.039,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-050",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7191,
+          "ocr_ms": 311.7579,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-051",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.5947,
+          "ocr_ms": 303.0485,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-052",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.799,
+          "ocr_ms": 312.2062,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-053",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8243,
+          "ocr_ms": 300.2325,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-054",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7904,
+          "ocr_ms": 306.406,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-055",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8837,
+          "ocr_ms": 328.3022,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-056",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8072,
+          "ocr_ms": 300.6662,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-057",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7913,
+          "ocr_ms": 315.5185,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-058",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6928,
+          "ocr_ms": 314.1587,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-059",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7342,
+          "ocr_ms": 305.7877,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-060",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7539,
+          "ocr_ms": 313.205,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-061",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7695,
+          "ocr_ms": 315.2665,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-062",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6636,
+          "ocr_ms": 309.8384,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-063",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.0487,
+          "ocr_ms": 297.2751,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-064",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6341,
+          "ocr_ms": 299.0157,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-065",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7153,
+          "ocr_ms": 340.2429,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-066",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8801,
+          "ocr_ms": 300.2873,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-067",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6413,
+          "ocr_ms": 305.3361,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-068",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6258,
+          "ocr_ms": 308.3016,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-069",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.2107,
+          "ocr_ms": 309.5923,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-070",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.759,
+          "ocr_ms": 296.3446,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-071",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7518,
+          "ocr_ms": 297.58,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-072",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6073,
+          "ocr_ms": 309.3026,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-073",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7287,
+          "ocr_ms": 291.8314,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-074",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.9352,
+          "ocr_ms": 316.797,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-075",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.151,
+          "ocr_ms": 305.6148,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-076",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7475,
+          "ocr_ms": 304.9187,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-077",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6136,
+          "ocr_ms": 294.901,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-078",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1967,
+          "ocr_ms": 302.0769,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-079",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7137,
+          "ocr_ms": 300.2826,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-080",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7733,
+          "ocr_ms": 310.9863,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-081",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.0909,
+          "ocr_ms": 297.8394,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-082",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7867,
+          "ocr_ms": 301.6853,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-083",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6834,
+          "ocr_ms": 330.0093,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-084",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7199,
+          "ocr_ms": 309.5664,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-085",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.5997,
+          "ocr_ms": 289.491,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-086",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6442,
+          "ocr_ms": 295.1863,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-087",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7756,
+          "ocr_ms": 297.5702,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-088",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.5897,
+          "ocr_ms": 295.82,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-089",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7302,
+          "ocr_ms": 311.9695,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-090",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6367,
+          "ocr_ms": 310.0475,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-091",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.5754,
+          "ocr_ms": 287.6248,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-092",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7888,
+          "ocr_ms": 306.7607,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-093",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8529,
+          "ocr_ms": 322.4384,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-094",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.8832,
+          "ocr_ms": 302.5939,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-095",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7388,
+          "ocr_ms": 294.7643,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-096",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.6767,
+          "ocr_ms": 299.1602,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-097",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 1.1024,
+          "ocr_ms": 304.3011,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-098",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.5967,
+          "ocr_ms": 295.062,
+          "error_code": null
+        },
+        {
+          "sample_id": "tiny-099",
+          "expected_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "actual_text": "The moonlit trail to Astra Grove is sealed tonight. Take the lantern path, and keep your compass close.",
+          "preprocess_ms": 0.7015,
+          "ocr_ms": 319.9766,
+          "error_code": null
+        }
+      ]
+    }
+  }
+}

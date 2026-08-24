@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "decision_id": "OR-D-0001",
+  "title": "Adopt a project-local OPENRESEARCH provenance protocol",
+  "status": "ACCEPTED",
+  "decided_on": "2026-08-22",
+  "question_ids": [],
+  "source_ids": ["OR-S-0001", "OR-S-0002", "OR-S-0003", "OR-S-0004", "OR-S-0005", "OR-S-0006"],
+  "experiment_ids": [],
+  "decision": "Use OPENRESEARCH as the repository-local name for machine-validated research questions, sources, experiment manifests, evidence provenance and decisions.",
+  "rationale": "Authoritative Open Research guidance describes a broad set of transparent and reproducible practices rather than one universal method, while OpenResearch is also a product name. A project-local scope avoids false standards or product-compatibility claims and lets existing Phase Gate rules remain authoritative.",
+  "alternatives": [
+    "Install and depend on a product named OpenResearch.",
+    "Keep research notes as unstructured prose without cross-file validation.",
+    "Treat every exploratory or synthetic run as Phase Gate evidence."
+  ],
+  "limitations": [
+    "Local Git and SHA-256 make later changes detectable but do not provide physical WORM immutability.",
+    "The protocol validates metadata and references; it does not independently judge translation quality or Phase completion."
+  ],
+  "gate_effect": "NONE",
+  "gate_target": null,
+  "gate_outcome": null,
+  "supersedes": null
+}

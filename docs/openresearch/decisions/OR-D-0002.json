@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "decision_id": "OR-D-0002",
+  "title": "Adopt standalone BASE and separately gated FULL_LOCAL Windows packaging",
+  "status": "ACCEPTED",
+  "decided_on": "2026-08-24",
+  "question_ids": ["OR-Q-0006"],
+  "source_ids": [
+    "OR-S-0030",
+    "OR-S-0031",
+    "OR-S-0032",
+    "OR-S-0033",
+    "OR-S-0034",
+    "OR-S-0035",
+    "OR-S-0036",
+    "OR-S-0037",
+    "OR-S-0038",
+    "OR-S-0039"
+  ],
+  "experiment_ids": [],
+  "decision": "Build a Windows x64 Nuitka standalone directory and package it with a per-user Inno Setup installer. Ship a BASE product with verified local OCR and an explicitly external translation provider. Treat Windows llama runtime plus approved GGUF as an atomic FULL_LOCAL component and claim offline translation only after app-owned lifecycle and clean-VM Gates pass.",
+  "rationale": "Standalone keeps native Qt/Paddle files and multi-gigabyte optional models inspectable while avoiding per-run extraction paths. Explicit Paddle model directories remove the hidden user-cache/download dependency. Per-user installation aligns immutable binaries with the existing LocalAppData store. Separating the SKUs preserves a useful offline installer without describing the currently external Rosetta endpoint as local, and a strict manifest makes component completeness, integrity and redistribution policy testable before process startup.",
+  "alternatives": [
+    "Use Nuitka onefile and unpack OCR, llama and GGUF into a changing temporary directory on every launch.",
+    "Call the existing WSL development launcher from the installed Windows application.",
+    "Bundle the current Rosetta GGUF before confirming its redistribution rights.",
+    "Allow PaddleOCR to download model names into each user's cache during first launch.",
+    "Delete all LocalAppData automatically during normal uninstall."
+  ],
+  "limitations": [
+    "The source review selects a packaging architecture but does not prove that the current Paddle/Qt/Alembic dependency graph freezes successfully.",
+    "No Windows llama runtime, approved GGUF, installer compiler, signing certificate or clean isolated VM result is currently available.",
+    "SHA-256 detects byte changes but is not publisher authentication without a verified signature chain.",
+    "The exact OCR model files still require staging-time license and notice auditing even though the PaddleOCR project is Apache-2.0."
+  ],
+  "gate_effect": "PROPOSE_PLAN_CHANGE",
+  "gate_target": null,
+  "gate_outcome": null,
+  "supersedes": null
+}

@@ -1,0 +1,612 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:edu-translate:openresearch:experiment-manifest:1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "title",
+    "status",
+    "created_on",
+    "question_ids",
+    "requirement_ids",
+    "evidence_scope",
+    "evidence_class",
+    "registration",
+    "gate",
+    "hypothesis",
+    "design",
+    "reproducibility",
+    "raw_evidence",
+    "privacy",
+    "licensing",
+    "source_ids",
+    "internal_references",
+    "reported_observation",
+    "conclusion"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "experiment_id": {
+      "type": "string",
+      "pattern": "^OR-E-[0-9]{4}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "status": {
+      "enum": ["PLANNED", "FROZEN", "RUNNING", "COMPLETED", "CLOSED", "SUPERSEDED"]
+    },
+    "created_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "question_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^OR-Q-[0-9]{4}$"
+      }
+    },
+    "requirement_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9]*-[0-9]{3}$"
+      }
+    },
+    "evidence_scope": {
+      "enum": [
+        "ACTUAL_GAME",
+        "ACTUAL_SYSTEM",
+        "ACTUAL_MODEL_SYNTHETIC",
+        "SYNTHETIC",
+        "TRANSPORT_SMOKE",
+        "DOCUMENTARY"
+      ]
+    },
+    "evidence_class": {
+      "enum": [
+        "PLANNED_EXPERIMENT",
+        "PREREGISTERED_EXPERIMENT",
+        "OBSERVATION_ONLY"
+      ]
+    },
+    "registration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "timing",
+        "registered_on",
+        "registered_before_execution",
+        "manifest_frozen",
+        "supersedes"
+      ],
+      "properties": {
+        "timing": {
+          "enum": ["PROSPECTIVE", "RETROSPECTIVE"]
+        },
+        "registered_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "registered_before_execution": {
+          "type": "boolean"
+        },
+        "manifest_frozen": {
+          "type": "boolean"
+        },
+        "supersedes": {
+          "type": ["string", "null"],
+          "pattern": "^OR-E-[0-9]{4}$"
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eligibility", "outcome", "target", "reason", "decision_id"],
+      "properties": {
+        "eligibility": {
+          "enum": ["NON_GATE", "ELIGIBLE"]
+        },
+        "outcome": {
+          "enum": ["NOT_EVALUATED", "PASS", "FAIL", "BLOCKED"]
+        },
+        "target": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "decision_id": {
+          "type": ["string", "null"],
+          "pattern": "^OR-D-[0-9]{4}$"
+        }
+      }
+    },
+    "hypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statement", "falsification_criteria"],
+      "properties": {
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "falsification_criteria": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseline",
+        "independent_variables",
+        "controlled_variables",
+        "metrics",
+        "sample_plan"
+      ],
+      "properties": {
+        "baseline": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "independent_variables": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "controlled_variables": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/metric"
+          }
+        },
+        "sample_plan": {
+          "$ref": "#/$defs/samplePlan"
+        }
+      }
+    },
+    "reproducibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "git_commit",
+        "command",
+        "environment_path",
+        "environment_captured",
+        "model_identity",
+        "model_sha256",
+        "executable_sha256",
+        "fixture_sha256",
+        "implementation_hashes",
+        "limitations"
+      ],
+      "properties": {
+        "git_commit": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "command": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "environment_path": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "environment_captured": {
+          "type": "boolean"
+        },
+        "model_identity": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "model_sha256": {
+          "$ref": "#/$defs/nullableSha256"
+        },
+        "executable_sha256": {
+          "$ref": "#/$defs/nullableSha256"
+        },
+        "fixture_sha256": {
+          "$ref": "#/$defs/nullableSha256"
+        },
+        "implementation_hashes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/implementationHash"
+          }
+        },
+        "limitations": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        }
+      }
+    },
+    "raw_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["available", "seal_status", "artifacts", "unavailability_reason"],
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "seal_status": {
+          "enum": ["NOT_AVAILABLE", "UNSEALED", "SEALED"]
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifact"
+          }
+        },
+        "unavailability_reason": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification",
+        "contains_secrets",
+        "contains_personal_data",
+        "contains_game_content",
+        "redaction_notes"
+      ],
+      "properties": {
+        "classification": {
+          "enum": ["OPEN", "RESTRICTED", "LOCAL_ONLY", "SECRET_NEVER_RECORD"]
+        },
+        "contains_secrets": {
+          "type": "boolean"
+        },
+        "contains_personal_data": {
+          "type": "boolean"
+        },
+        "contains_game_content": {
+          "type": "boolean"
+        },
+        "redaction_notes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      }
+    },
+    "licensing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "spdx_expression", "redistribution", "notes"],
+      "properties": {
+        "status": {
+          "enum": ["OPEN_LICENSE", "PUBLIC_DOMAIN", "NOASSERTION", "RESTRICTED"]
+        },
+        "spdx_expression": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "redistribution": {
+          "enum": ["OPEN", "METADATA_ONLY", "PROHIBITED", "UNKNOWN"]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      }
+    },
+    "source_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^OR-S-[0-9]{4}$"
+      }
+    },
+    "internal_references": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      }
+    },
+    "reported_observation": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/reportedObservation"
+        }
+      ]
+    },
+    "conclusion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["experiment_outcome", "statement", "limitations"],
+      "properties": {
+        "experiment_outcome": {
+          "enum": ["SUPPORTS", "REFUTES", "INCONCLUSIVE"]
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "limitations": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "nullableSha256": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "stringArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      }
+    },
+    "nonEmptyStringArray": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "unit", "aggregation", "success_criterion"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "aggregation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "success_criterion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      }
+    },
+    "samplePlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_count",
+        "request_count",
+        "repeats_per_setting",
+        "warmup_count",
+        "inclusion_rule",
+        "exclusion_rule"
+      ],
+      "properties": {
+        "input_count": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "request_count": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "repeats_per_setting": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "warmup_count": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "inclusion_rule": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "exclusion_rule": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      }
+    },
+    "implementationHash": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "verification"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "verification": {
+          "enum": ["INDEPENDENTLY_VERIFIED", "OPERATOR_REPORTED"]
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "storage",
+        "path",
+        "sha256",
+        "size_bytes",
+        "media_type",
+        "verification",
+        "created_at",
+        "contains_sensitive_data"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "pattern": "^OR-A-[A-Z0-9-]+$"
+        },
+        "storage": {
+          "enum": ["REPOSITORY", "LOCAL_ONLY", "EXTERNAL_IMMUTABLE"]
+        },
+        "path": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "media_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "verification": {
+          "enum": ["INDEPENDENTLY_VERIFIED", "OPERATOR_REPORTED"]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "contains_sensitive_data": {
+          "type": "boolean"
+        }
+      }
+    },
+    "reportedObservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reported_on",
+        "summary",
+        "input_count",
+        "request_count",
+        "repeats_per_setting",
+        "known_working_configuration",
+        "claims_allowed",
+        "claims_forbidden"
+      ],
+      "properties": {
+        "reported_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "input_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "request_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "repeats_per_setting": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "known_working_configuration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["model", "stream", "n", "temperature", "max_completion_tokens"],
+          "properties": {
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "stream": {
+              "type": "boolean"
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "temperature": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "max_completion_tokens": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "claims_allowed": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "claims_forbidden": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        }
+      }
+    }
+  }
+}

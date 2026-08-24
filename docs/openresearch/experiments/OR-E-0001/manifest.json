@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0.0",
+  "experiment_id": "OR-E-0001",
+  "title": "Retrospective Rosetta 96-request option smoke",
+  "status": "CLOSED",
+  "created_on": "2026-08-22",
+  "question_ids": ["OR-Q-0001"],
+  "requirement_ids": ["AI-002", "AI-007", "OPENR-004", "OPENR-005"],
+  "evidence_scope": "SYNTHETIC",
+  "evidence_class": "OBSERVATION_ONLY",
+  "registration": {
+    "timing": "RETROSPECTIVE",
+    "registered_on": "2026-08-22",
+    "registered_before_execution": false,
+    "manifest_frozen": true,
+    "supersedes": null
+  },
+  "gate": {
+    "eligibility": "NON_GATE",
+    "outcome": "NOT_EVALUATED",
+    "target": null,
+    "reason": "The smoke used synthetic sentences and did not preserve request-level raw artifacts, environment capture or independently verified executable and model hashes.",
+    "decision_id": null
+  },
+  "hypothesis": {
+    "statement": "The portable Rosetta request baseline is operationally compatible with the external OpenAI-compatible endpoint.",
+    "falsification_criteria": [
+      "A preserved replay of the same request envelope cannot complete a valid plain Korean translation.",
+      "The endpoint rejects one of the recorded portable request fields."
+    ]
+  },
+  "design": {
+    "baseline": null,
+    "independent_variables": [],
+    "controlled_variables": [],
+    "metrics": [],
+    "sample_plan": {
+      "input_count": 16,
+      "request_count": 96,
+      "repeats_per_setting": 2,
+      "warmup_count": null,
+      "inclusion_rule": null,
+      "exclusion_rule": null
+    }
+  },
+  "reproducibility": {
+    "git_commit": null,
+    "command": null,
+    "environment_path": null,
+    "environment_captured": false,
+    "model_identity": "YanoljaNEXT-Rosetta-4B-2511 Q5_K_M",
+    "model_sha256": null,
+    "executable_sha256": null,
+    "fixture_sha256": null,
+    "implementation_hashes": [],
+    "limitations": [
+      "The exact historical command and environment snapshot were not preserved.",
+      "No independently verified model, llama.cpp executable or fixture hash is attached.",
+      "No request-level latency, response or failure sample is available for replay."
+    ]
+  },
+  "raw_evidence": {
+    "available": false,
+    "seal_status": "NOT_AVAILABLE",
+    "artifacts": [],
+    "unavailability_reason": "The 96-request option smoke was explicitly described as non-preserved in PLAN.md before this protocol existed."
+  },
+  "privacy": {
+    "classification": "OPEN",
+    "contains_secrets": false,
+    "contains_personal_data": false,
+    "contains_game_content": false,
+    "redaction_notes": "Only aggregate metadata already present in PLAN.md is recorded; prompts, source sentences and model responses are absent."
+  },
+  "licensing": {
+    "status": "NOASSERTION",
+    "spdx_expression": null,
+    "redistribution": "METADATA_ONLY",
+    "notes": "This manifest redistributes only project-authored metadata and makes no assertion about model or game-content licenses."
+  },
+  "source_ids": [],
+  "internal_references": ["PLAN.md"],
+  "reported_observation": {
+    "reported_on": "2026-08-18",
+    "summary": "PLAN.md reports 96 requests over 16 synthetic sentences with two repeats per setting and a successful application connection diagnostic for the known portable configuration.",
+    "input_count": 16,
+    "request_count": 96,
+    "repeats_per_setting": 2,
+    "known_working_configuration": {
+      "model": "YanoljaNEXT-Rosetta-4B-2511 Q5_K_M",
+      "stream": true,
+      "n": 1,
+      "temperature": 0.7,
+      "max_completion_tokens": 64
+    },
+    "claims_allowed": [
+      "The known portable request configuration completed a historical compatibility smoke."
+    ],
+    "claims_forbidden": [
+      "Any Phase Gate passed.",
+      "The translation pipeline returned within 700 ms.",
+      "A latency percentile or translation-quality threshold was established.",
+      "The observation is reproducible from preserved raw artifacts."
+    ]
+  },
+  "conclusion": {
+    "experiment_outcome": "INCONCLUSIVE",
+    "statement": "The historical smoke supports only a compatibility observation. It does not choose an optimal option set or establish latency, quality or Gate status.",
+    "limitations": [
+      "This record was created after execution.",
+      "Synthetic input cannot substitute for representative actual-game fixtures.",
+      "Missing raw artifacts prevent independent recomputation."
+    ]
+  }
+}

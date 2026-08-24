@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "game-translator"
+version = "0.1.0"
+description = "Windows game OCR translation and contextual English-learning overlay"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = { text = "Proprietary" }
+authors = [{ name = "Game Translator" }]
+dependencies = [
+  "alembic>=1.14,<2",
+  "httpx>=0.27,<1",
+  "jsonschema>=4.23,<5",
+  "opencv-contrib-python==4.10.0.84",
+  "paddleocr>=3.7,<3.8",
+  "paddlepaddle>=3.3,<3.4; sys_platform == 'win32'",
+  "pillow>=11,<13",
+  "psutil>=6,<8",
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2.7,<3",
+  "pyside6>=6.8,<7",
+  "pywin32>=308; sys_platform == 'win32'",
+  "rfc3339-validator>=0.1.4,<1",
+  "sqlalchemy>=2.0,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "hatchling>=1.27,<2",
+  "pip>=25,<27",
+  "pytest>=8.3,<10",
+  "pytest-cov>=6,<8",
+  "pytest-qt>=4.4,<5",
+  "ruff>=0.9,<1",
+  "uv>=0.12,<1",
+]
+
+[project.scripts]
+game-translator = "game_translator.__main__:main"
+game-translator-validate-fixtures = "game_translator.fixtures.validation:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/game_translator"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+markers = [
+  "windows: requires a real Windows desktop session",
+  "benchmark: performance benchmark excluded from ordinary unit tests",
+]
+qt_api = "pyside6"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]

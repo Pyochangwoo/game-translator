@@ -1,0 +1,30 @@
+GAME TRANSLATOR - THIRD-PARTY NOTICES (DRAFT)
+================================================
+
+Status: CONTRACT_ONLY / NON_GATE / NOT_EVALUATED
+
+This checked-in file is a packaging inventory seed, not a completed release license audit.
+Release staging must also contain the corresponding complete license texts under licenses/ and
+exact component versions and file hashes in release-manifest.json. A build with a missing license,
+NOASSERTION metadata, or redistribution_approved=false is not release eligible.
+
+Expected application/runtime components include:
+
+- Python: Python Software Foundation License
+- Qt / PySide6 / Shiboken6: applicable Qt commercial or LGPL/GPL terms
+- PaddlePaddle, PaddleOCR, PaddleX, and approved PP-OCR model files: Apache License 2.0
+- OpenCV: Apache License 2.0
+- NumPy: BSD 3-Clause License
+- SQLAlchemy and Alembic: MIT License
+- HTTPX: BSD 3-Clause License
+- Pydantic: MIT License
+- psutil: BSD 3-Clause License
+- pywin32: Python Software Foundation License
+- Pillow: HPND License
+- jsonschema: MIT License
+- Nuitka build tool: GNU Affero General Public License v3 or later, with the
+  LICENSE-RUNTIME.txt runtime exception applicable to generated artifacts
+
+This draft intentionally lists no GGUF or llama runtime. FULL_LOCAL redistribution remains blocked
+until exact Windows runtime/model provenance, license terms, and redistribution approval are
+recorded and audited.

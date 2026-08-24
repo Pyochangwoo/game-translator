@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "question_id": "OR-Q-0002",
+  "title": "Rosetta official template and server-option contract",
+  "status": "ACTIVE",
+  "created_on": "2026-08-22",
+  "phase_scope": [5, 6, 15],
+  "requirement_ids": ["AI-001", "AI-002", "AI-007", "OPENR-002", "OPENR-003", "OPENR-005"],
+  "research_question": "Which officially documented Rosetta template, generation configuration and llama-server options can be mapped safely to the application's OpenAI-compatible request without double-applying BOS or leaking provider extensions into portable requests?",
+  "hypothesis": {
+    "statement": "Using the GGUF-embedded template exactly once with stream=true, n=1, temperature=0.7 and a 64-token limit is the safest baseline; top_k=64, prompt-cache controls and a shorter token limit require isolated measurements before adoption.",
+    "falsification_criteria": [
+      "The frozen GGUF and llama-server runtime do not expose or apply the expected embedded template exactly once.",
+      "A controlled single-variable comparison finds another documented option mapping that improves latency while meeting the same completion and translation-quality criteria.",
+      "A supposedly portable field is rejected or interpreted differently by the selected OpenAI-compatible server."
+    ]
+  },
+  "registration": {
+    "status": "NOT_YET_PREREGISTERED",
+    "notes": "OR-E-0002 records a prospective but unfrozen plan. It must be frozen with exact binaries, fixtures and settings before execution."
+  },
+  "source_ids": ["OR-S-0007", "OR-S-0008", "OR-S-0009", "OR-S-0010", "OR-S-0011", "OR-S-0012", "OR-S-0013"],
+  "experiment_ids": ["OR-E-0002"],
+  "decision_ids": [],
+  "constraints": [
+    "Keep OpenAI-compatible fields separate from llama.cpp extensions.",
+    "Do not treat the Transformers chat_template.jinja and the GGUF-embedded template as byte-identical without inspecting the selected artifact.",
+    "Change one generation or cache option at a time and preserve request-level raw evidence."
+  ]
+}

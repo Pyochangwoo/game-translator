@@ -1,0 +1,19 @@
+{# Rosetta maps OpenAI-compatible system/user roles to instruction/source turns. #}
+{%- for message in messages -%}
+  {%- if message['role'] == 'system' -%}
+    {{- '<start_of_turn>instruction\n' -}}
+    {{- message['content'] | trim -}}
+    {{- '<end_of_turn>\n' -}}
+  {%- elif message['role'] == 'user' -%}
+    {{- '<start_of_turn>source\n' -}}
+    {{- message['content'] | trim -}}
+    {{- '<end_of_turn>\n' -}}
+  {%- elif message['role'] == 'assistant' -%}
+    {{- '<start_of_turn>translation\n' -}}
+    {{- message['content'] | trim -}}
+    {{- '<end_of_turn>\n' -}}
+  {%- endif -%}
+{%- endfor -%}
+{%- if add_generation_prompt -%}
+  {{- '<start_of_turn>translation\n' -}}
+{%- endif -%}

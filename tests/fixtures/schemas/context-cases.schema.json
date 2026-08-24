@@ -1,0 +1,711 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-translator.local/schemas/context-cases.schema.json",
+  "title": "Game Translator context-policy and context-dependent translation fixtures",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "fixture_metadata",
+    "context_policy_defaults",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "fixture_metadata": {
+      "$ref": "#/$defs/fixture_metadata"
+    },
+    "context_policy_defaults": {
+      "$ref": "#/$defs/context_policy_defaults"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/context_case"
+      }
+    }
+  },
+  "$defs": {
+    "case_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$"
+    },
+    "requirement_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*-[0-9]{3}$"
+    },
+    "entity_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "game_id": {
+      "enum": [
+        "pokemon-insurgence",
+        "pokemon-xenoverse",
+        "pokemon_insurgence",
+        "pokemon_xenoverse",
+        "synthetic"
+      ]
+    },
+    "region_type": {
+      "enum": [
+        "DIALOGUE",
+        "CHOICE",
+        "BATTLE",
+        "DESCRIPTION",
+        "MENU",
+        "CUSTOM"
+      ]
+    },
+    "nullable_case_id": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/case_id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nullable_positive_seconds": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fixture_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fixture_id",
+        "status",
+        "source_type",
+        "actual_game_material",
+        "phase_gate_eligible",
+        "purpose",
+        "limitations"
+      ],
+      "properties": {
+        "fixture_id": {
+          "$ref": "#/$defs/case_id"
+        },
+        "status": {
+          "enum": ["SYNTHETIC_PRE_GATE_ONLY", "FROZEN_GAME_GATE"]
+        },
+        "source_type": {
+          "enum": ["SYNTHETIC", "GAME_CAPTURE", "MIXED"]
+        },
+        "actual_game_material": {
+          "type": "boolean"
+        },
+        "phase_gate_eligible": {
+          "type": "boolean"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "SYNTHETIC"
+              }
+            },
+            "required": ["source_type"]
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "SYNTHETIC_PRE_GATE_ONLY"
+              },
+              "actual_game_material": {
+                "const": false
+              },
+              "phase_gate_eligible": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "region_context_defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["DIALOGUE", "CHOICE", "BATTLE", "DESCRIPTION", "MENU"],
+      "properties": {
+        "DIALOGUE": {
+          "const": "ON"
+        },
+        "CHOICE": {
+          "const": "PREVIOUS_DIALOGUE_ONLY"
+        },
+        "BATTLE": {
+          "const": "OFF"
+        },
+        "DESCRIPTION": {
+          "const": "OFF"
+        },
+        "MENU": {
+          "const": "OFF"
+        }
+      }
+    },
+    "context_policy_defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "history_limit",
+        "token_budget",
+        "maximum_token_budget",
+        "inactivity_reset_seconds",
+        "region_context",
+        "duplicate_ocr_policy"
+      ],
+      "properties": {
+        "history_limit": {
+          "const": 3
+        },
+        "token_budget": {
+          "const": 700
+        },
+        "maximum_token_budget": {
+          "const": 1200
+        },
+        "inactivity_reset_seconds": {
+          "$ref": "#/$defs/nullable_positive_seconds"
+        },
+        "region_context": {
+          "$ref": "#/$defs/region_context_defaults"
+        },
+        "duplicate_ocr_policy": {
+          "const": "KEEP_FIRST_NORMALIZED_SENTENCE_ONCE_PER_SESSION"
+        }
+      }
+    },
+    "context_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["history_limit", "token_budget"],
+      "properties": {
+        "history_limit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "token_budget": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1200
+        },
+        "inactivity_reset_seconds": {
+          "$ref": "#/$defs/nullable_positive_seconds"
+        }
+      }
+    },
+    "previous_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "translation",
+        "region_type",
+        "region_id",
+        "sentence_id",
+        "session_id",
+        "enabled"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "translation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "normalized_source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "region_type": {
+          "$ref": "#/$defs/region_type"
+        },
+        "region_id": {
+          "$ref": "#/$defs/entity_id"
+        },
+        "sentence_id": {
+          "$ref": "#/$defs/entity_id"
+        },
+        "session_id": {
+          "$ref": "#/$defs/entity_id"
+        },
+        "capture_group_id": {
+          "$ref": "#/$defs/entity_id"
+        },
+        "speaker": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "addressee": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "estimated_context_tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1200
+        },
+        "ocr_observation_order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "processing_order": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "current_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "region_type", "region_id", "sentence_id", "session_id"],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "region_type": {
+          "$ref": "#/$defs/region_type"
+        },
+        "region_id": {
+          "$ref": "#/$defs/entity_id"
+        },
+        "sentence_id": {
+          "$ref": "#/$defs/entity_id"
+        },
+        "session_id": {
+          "$ref": "#/$defs/entity_id"
+        },
+        "capture_group_id": {
+          "$ref": "#/$defs/entity_id"
+        },
+        "speaker": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "addressee": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    },
+    "session_changed_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_id", "event_type", "from_session_id", "to_session_id"],
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/entity_id"
+        },
+        "event_type": {
+          "const": "SESSION_CHANGED"
+        },
+        "from_session_id": {
+          "$ref": "#/$defs/entity_id"
+        },
+        "to_session_id": {
+          "$ref": "#/$defs/entity_id"
+        }
+      }
+    },
+    "manual_reset_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_id", "event_type", "action_id", "after_sentence_id"],
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/entity_id"
+        },
+        "event_type": {
+          "const": "MANUAL_CONTEXT_RESET"
+        },
+        "action_id": {
+          "const": "ACTION-005"
+        },
+        "after_sentence_id": {
+          "$ref": "#/$defs/entity_id"
+        }
+      }
+    },
+    "inactivity_timeout_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_id", "event_type", "threshold_seconds", "elapsed_seconds"],
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/entity_id"
+        },
+        "event_type": {
+          "const": "INACTIVITY_TIMEOUT"
+        },
+        "threshold_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400
+        },
+        "elapsed_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 604800
+        }
+      }
+    },
+    "context_event": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/session_changed_event"
+        },
+        {
+          "$ref": "#/$defs/manual_reset_event"
+        },
+        {
+          "$ref": "#/$defs/inactivity_timeout_event"
+        }
+      ]
+    },
+    "normalized_context_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "patternProperties": {
+        "^.+$": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
+      }
+    },
+    "context_case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "pair_id",
+        "paired_case_id",
+        "pair_role",
+        "negative_case",
+        "requirement_ids",
+        "fixture_status",
+        "game_id",
+        "actual_game_material",
+        "scenario",
+        "context_required",
+        "context_policy",
+        "previous",
+        "events",
+        "current",
+        "expected_context_sentence_ids",
+        "excluded_context_sentence_ids",
+        "expected_referent",
+        "expected_tone",
+        "translation_must_preserve",
+        "forbidden_interpretations",
+        "context_free_comparison_case_id"
+      ],
+      "properties": {
+        "case_id": {
+          "$ref": "#/$defs/case_id"
+        },
+        "pair_id": {
+          "$ref": "#/$defs/case_id"
+        },
+        "paired_case_id": {
+          "$ref": "#/$defs/case_id"
+        },
+        "pair_role": {
+          "enum": [
+            "CONTEXT_ON",
+            "CONTEXT_FREE_NEGATIVE",
+            "DIALOGUE_TO_CHOICE",
+            "CHOICE_USES_DIALOGUE_CONTROL",
+            "HISTORY_ZERO_NEGATIVE",
+            "DIALOGUE_ON_CONTROL",
+            "BATTLE_DEFAULT_OFF_NEGATIVE",
+            "DESCRIPTION_DEFAULT_OFF_NEGATIVE",
+            "MENU_DEFAULT_OFF_NEGATIVE",
+            "SESSION_RESET_NEGATIVE",
+            "SAME_SESSION_CONTROL",
+            "MANUAL_RESET_NEGATIVE",
+            "NO_MANUAL_RESET_CONTROL",
+            "INACTIVITY_RESET_NEGATIVE",
+            "WITHIN_INACTIVITY_THRESHOLD",
+            "NORMALIZED_DUPLICATE_ONCE",
+            "DISTINCT_TEXT_NEGATIVE_CONTROL",
+            "TOKEN_BUDGET_TRIM_NEGATIVE",
+            "TOKEN_BUDGET_SUFFICIENT",
+            "DEFAULT_AND_ADDITIONAL_ENABLED",
+            "DISABLED_REGION_NEGATIVE"
+          ]
+        },
+        "negative_case": {
+          "type": "boolean"
+        },
+        "requirement_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/requirement_id"
+          }
+        },
+        "fixture_status": {
+          "enum": ["SYNTHETIC_PRE_GATE_ONLY", "FROZEN_GAME_GATE"]
+        },
+        "game_id": {
+          "$ref": "#/$defs/game_id"
+        },
+        "actual_game_material": {
+          "type": "boolean"
+        },
+        "scenario": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "context_required": {
+          "type": "boolean"
+        },
+        "context_policy": {
+          "$ref": "#/$defs/context_policy"
+        },
+        "previous": {
+          "type": "array",
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/previous_entry"
+          }
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/context_event"
+          }
+        },
+        "current": {
+          "$ref": "#/$defs/current_entry"
+        },
+        "elapsed_seconds_since_previous": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 604800
+        },
+        "expected_context_sentence_ids": {
+          "type": "array",
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/entity_id"
+          }
+        },
+        "excluded_context_sentence_ids": {
+          "type": "array",
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/entity_id"
+          }
+        },
+        "expected_normalized_context_counts": {
+          "$ref": "#/$defs/normalized_context_counts"
+        },
+        "expected_referent": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected_tone": {
+          "enum": [
+            "AMBIGUOUS",
+            "FORMAL_HONORIFIC",
+            "REGISTER_UNSPECIFIED",
+            "SARCASTIC_DISTRUST",
+            null
+          ]
+        },
+        "translation_must_preserve": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "forbidden_interpretations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "context_free_comparison_case_id": {
+          "$ref": "#/$defs/nullable_case_id"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "context_required": {
+                "const": true
+              }
+            },
+            "required": ["context_required"]
+          },
+          "then": {
+            "properties": {
+              "previous": {
+                "minItems": 1
+              },
+              "expected_context_sentence_ids": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "expected_context_sentence_ids": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "context_policy": {
+                "properties": {
+                  "history_limit": {
+                    "const": 0
+                  }
+                },
+                "required": ["history_limit"]
+              }
+            },
+            "required": ["context_policy"]
+          },
+          "then": {
+            "properties": {
+              "expected_context_sentence_ids": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "events": {
+                "contains": {
+                  "properties": {
+                    "event_type": {
+                      "enum": [
+                        "SESSION_CHANGED",
+                        "MANUAL_CONTEXT_RESET",
+                        "INACTIVITY_TIMEOUT"
+                      ]
+                    }
+                  },
+                  "required": ["event_type"]
+                }
+              }
+            },
+            "required": ["events"]
+          },
+          "then": {
+            "properties": {
+              "expected_context_sentence_ids": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "fixture_status": {
+                "const": "SYNTHETIC_PRE_GATE_ONLY"
+              }
+            },
+            "required": ["fixture_status"]
+          },
+          "then": {
+            "properties": {
+              "actual_game_material": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

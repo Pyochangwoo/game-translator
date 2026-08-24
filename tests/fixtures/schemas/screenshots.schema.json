@@ -1,0 +1,472 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-translator.local/schemas/screenshots.schema.json",
+  "title": "Game Translator screenshot fixture manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "fixtures"],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "fixtures": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/screenshot_fixture"
+      }
+    }
+  },
+  "$defs": {
+    "fixture_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$"
+    },
+    "requirement_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*-[0-9]{3}$"
+    },
+    "entity_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "game_id": {
+      "enum": [
+        "pokemon-insurgence",
+        "pokemon-xenoverse",
+        "synthetic"
+      ]
+    },
+    "region_type": {
+      "enum": [
+        "DIALOGUE",
+        "CHOICE",
+        "BATTLE",
+        "DESCRIPTION",
+        "MENU",
+        "CUSTOM"
+      ]
+    },
+    "normalized_roi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "pixel_roi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "expected_ocr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lines", "normalized_text"],
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "normalized_text": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      }
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "region_id",
+        "region_type",
+        "normalized_roi",
+        "expectation",
+        "expected_ocr",
+        "tags"
+      ],
+      "properties": {
+        "region_id": {
+          "$ref": "#/$defs/entity_id"
+        },
+        "region_type": {
+          "$ref": "#/$defs/region_type"
+        },
+        "normalized_roi": {
+          "$ref": "#/$defs/normalized_roi"
+        },
+        "pixel_roi": {
+          "$ref": "#/$defs/pixel_roi"
+        },
+        "expectation": {
+          "enum": ["TEXT", "NO_TEXT", "BLACK_FRAME"]
+        },
+        "expected_ocr": {
+          "$ref": "#/$defs/expected_ocr"
+        },
+        "tags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "NORMAL",
+              "MULTILINE",
+              "LOW_CONTRAST",
+              "OUTLINED_TEXT",
+              "SMALL_TEXT",
+              "CLIPPED_TEXT",
+              "PUNCTUATION",
+              "PROPER_NOUN",
+              "NO_TEXT",
+              "BLACK_FRAME",
+              "TEXT_EMPTY",
+              "BLACK_CAPTURE"
+            ]
+          }
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "expectation": {
+                "const": "TEXT"
+              }
+            },
+            "required": ["expectation"]
+          },
+          "then": {
+            "properties": {
+              "expected_ocr": {
+                "properties": {
+                  "lines": {
+                    "minItems": 1
+                  },
+                  "normalized_text": {
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "expectation": {
+                "enum": ["NO_TEXT", "BLACK_FRAME"]
+              }
+            },
+            "required": ["expectation"]
+          },
+          "then": {
+            "properties": {
+              "expected_ocr": {
+                "properties": {
+                  "lines": {
+                    "maxItems": 0
+                  },
+                  "normalized_text": {
+                    "const": ""
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "expectation": {
+                "const": "NO_TEXT"
+              }
+            },
+            "required": ["expectation"]
+          },
+          "then": {
+            "properties": {
+              "tags": {
+                "contains": {
+                  "const": "NO_TEXT"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "expectation": {
+                "const": "BLACK_FRAME"
+              }
+            },
+            "required": ["expectation"]
+          },
+          "then": {
+            "properties": {
+              "tags": {
+                "contains": {
+                  "const": "BLACK_FRAME"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tags": {
+                "contains": {
+                  "const": "NO_TEXT"
+                }
+              }
+            },
+            "required": ["tags"]
+          },
+          "then": {
+            "properties": {
+              "expectation": {
+                "const": "NO_TEXT"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tags": {
+                "contains": {
+                  "const": "BLACK_FRAME"
+                }
+              }
+            },
+            "required": ["tags"]
+          },
+          "then": {
+            "properties": {
+              "expectation": {
+                "const": "BLACK_FRAME"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tags": {
+                "contains": {
+                  "enum": ["LOW_CONTRAST", "OUTLINED_TEXT", "SMALL_TEXT"]
+                }
+              }
+            },
+            "required": ["tags"]
+          },
+          "then": {
+            "properties": {
+              "expectation": {
+                "const": "TEXT"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["client_size", "dpi", "window_mode"],
+      "properties": {
+        "client_size": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["width", "height"],
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32768
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32768
+            }
+          }
+        },
+        "dpi": {
+          "type": "integer",
+          "minimum": 48,
+          "maximum": 960
+        },
+        "window_mode": {
+          "enum": ["WINDOWED", "BORDERLESS_WINDOWED", "SYNTHETIC"]
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "material_type",
+        "capture_origin",
+        "provenance",
+        "usage_scope",
+        "license_checked"
+      ],
+      "properties": {
+        "material_type": {
+          "enum": ["GAME_CAPTURE", "SYNTHETIC"]
+        },
+        "capture_origin": {
+          "enum": ["GAME_CLIENT", "SYNTHETIC_GENERATOR"]
+        },
+        "provenance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "usage_scope": {
+          "enum": ["INTERNAL_TEST_ONLY", "REDISTRIBUTABLE", "SYNTHETIC"]
+        },
+        "license_checked": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"material_type": {"const": "GAME_CAPTURE"}},
+            "required": ["material_type"]
+          },
+          "then": {
+            "properties": {"capture_origin": {"const": "GAME_CLIENT"}}
+          }
+        },
+        {
+          "if": {
+            "properties": {"material_type": {"const": "SYNTHETIC"}},
+            "required": ["material_type"]
+          },
+          "then": {
+            "properties": {"capture_origin": {"const": "SYNTHETIC_GENERATOR"}}
+          }
+        }
+      ]
+    },
+    "screenshot_fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fixture_id",
+        "requirement_ids",
+        "game_id",
+        "game_build",
+        "image_path",
+        "sha256",
+        "capture",
+        "source",
+        "regions"
+      ],
+      "properties": {
+        "fixture_id": {
+          "$ref": "#/$defs/fixture_id"
+        },
+        "requirement_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/requirement_id"
+          }
+        },
+        "game_id": {
+          "$ref": "#/$defs/game_id"
+        },
+        "game_build": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "image_path": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 512,
+          "pattern": "^(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9][A-Za-z0-9._/-]*\\.(?:png|jpg|jpeg|webp)$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "captured_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "capture": {
+          "$ref": "#/$defs/capture"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "regions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/region"
+          }
+        }
+      }
+    }
+  }
+}

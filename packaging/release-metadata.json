@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "product_version": "0.1.0",
+  "source_commit": "UNSET",
+  "target_architecture": "windows-x86_64",
+  "sku": "BASE",
+  "build_tools": [
+    {
+      "name": "Python",
+      "version": "3.11.16"
+    },
+    {
+      "name": "PySide6",
+      "version": "6.11.1"
+    },
+    {
+      "name": "Nuitka",
+      "version": "4.1.1"
+    },
+    {
+      "name": "ordered-set",
+      "version": "4.1.0"
+    },
+    {
+      "name": "zstandard",
+      "version": "0.25.0"
+    },
+    {
+      "name": "MSVC",
+      "version": "UNSET"
+    },
+    {
+      "name": "dumpbin",
+      "version": "UNSET"
+    },
+    {
+      "name": "Inno Setup",
+      "version": "UNSET"
+    },
+    {
+      "name": "SignTool",
+      "version": "UNSET"
+    }
+  ],
+  "network_policy": "installer_contains_local_files_only",
+  "data_preservation_policy": "preserve_localappdata_game_translator_on_uninstall",
+  "release_eligible": false,
+  "components": []
+}

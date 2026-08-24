@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0.0",
+  "experiment_id": "OR-E-0006",
+  "title": "Planned stock melonDS request-time read-only text-source PoC",
+  "status": "PLANNED",
+  "created_on": "2026-08-22",
+  "question_ids": ["OR-Q-0005"],
+  "requirement_ids": [
+    "TSRC-001",
+    "TSRC-002",
+    "TSRC-003",
+    "TSRC-004",
+    "TSRC-005",
+    "TSRC-006",
+    "TSRC-007",
+    "TSRC-008",
+    "TSRC-009",
+    "TSRC-010",
+    "OPENR-002",
+    "OPENR-004",
+    "OPENR-005"
+  ],
+  "evidence_scope": "ACTUAL_GAME",
+  "evidence_class": "PLANNED_EXPERIMENT",
+  "registration": {
+    "timing": "PROSPECTIVE",
+    "registered_on": "2026-08-22",
+    "registered_before_execution": true,
+    "manifest_frozen": false,
+    "supersedes": null
+  },
+  "gate": {
+    "eligibility": "NON_GATE",
+    "outcome": "NOT_EVALUATED",
+    "target": null,
+    "reason": "No actual ROM, validated Region binding, run command, environment snapshot or raw dialogue/timing evidence has been frozen. This early PoC remains non-Gate even if its future run supports the hypothesis.",
+    "decision_id": null
+  },
+  "hypothesis": {
+    "statement": "On one frozen supported ROM/build, stock melonDS 1.1 can return the exact expected dialogue from one bounded acquisition transaction per user request, while exact Game Code mismatch and every invalid memory/decode condition fail closed to OCR and the application emits no mutating RSP command.",
+    "falsification_criteria": [
+      "Any frozen expected dialogue sample is decoded incorrectly or omitted without a reason-coded failure.",
+      "Any deliberately mismatched four-byte Game Code permits the Region dialogue read to be approved.",
+      "Any invalid address, pointer offset, checksum, response length, decoder or terminator is accepted as translated source text.",
+      "The client emits M, X, P, Z/z, reset or restart packets during the captured run.",
+      "A configured memory-source failure neither produces the expected OCR fallback nor a reason-coded terminal failure.",
+      "The measured run shows a reproducible emulator stop or material gameplay regression attributable to the client."
+    ]
+  },
+  "design": {
+    "baseline": "Existing screen Capture plus OCR for the same frozen Region and dialogue transitions, measured separately from the melonDS request-time memory path.",
+    "independent_variables": [
+      "Text source path: configured melonDS memory read versus forced screen OCR fallback",
+      "Controlled failure case: Game Code mismatch, invalid pointer/range, disconnect/checksum failure or decode failure"
+    ],
+    "controlled_variables": [
+      "melonDS 1.1 build, JIT off, GDB on, BreakOnStartup false, CPU port and Windows Firewall policy",
+      "ROM/build, four-byte Game Code, save state, game scene and per-Region address/pointer/max-bytes/decoder/terminator binding",
+      "Game Translator commit, timeout, Rosetta provider state, Profile and Region revision",
+      "Monotonic instrumentation points and reason-code classification"
+    ],
+    "metrics": [
+      {
+        "name": "dialogue_exact_decode_rate",
+        "unit": "proportion",
+        "aggregation": "exact normalized matches divided by all valid frozen dialogue requests",
+        "success_criterion": "Report every mismatch or miss; an exploratory supporting result requires 100% on this small PoC set but is not a Phase Gate."
+      },
+      {
+        "name": "request_to_validated_text_latency",
+        "unit": "milliseconds",
+        "aggregation": "nearest-rank P50, P95 and maximum with failures retained",
+        "success_criterion": "Report the bounded-read contribution and the existing total Stage 1 700ms ideal/1000ms hard tiers separately; no tier is decided by this non-Gate plan."
+      },
+      {
+        "name": "game_identity_fail_closed_rate",
+        "unit": "proportion",
+        "aggregation": "rejected mismatched Game Code cases divided by all injected mismatches",
+        "success_criterion": "Every mismatch must prevent approved memory text."
+      },
+      {
+        "name": "unsafe_rsp_command_count",
+        "unit": "count",
+        "aggregation": "captured client packets classified as memory/register write, breakpoint/watchpoint, reset or restart",
+        "success_criterion": "Must be zero for the recorded PoC run."
+      },
+      {
+        "name": "ocr_fallback_correctness",
+        "unit": "proportion",
+        "aggregation": "expected reason-coded fallback outcomes divided by all configured failure cases",
+        "success_criterion": "Every failure with fallback enabled must enter OCR exactly once; fallback-disabled cases must return one explicit terminal status."
+      },
+      {
+        "name": "emulator_impact",
+        "unit": "milliseconds and event counts",
+        "aggregation": "paired frame-time summary plus stop, disconnect and input-stall counts",
+        "success_criterion": "Report paired observations and every adverse event without claiming a release Gate."
+      }
+    ],
+    "sample_plan": {
+      "input_count": 24,
+      "request_count": 24,
+      "repeats_per_setting": 1,
+      "warmup_count": 3,
+      "inclusion_rule": "Include 20 preregistered dialogue/choice transitions from one frozen ROM/build and four preregistered failure requests covering Game Code mismatch, invalid pointer/range, transport/checksum failure and decoder/terminator failure. Retain OCR fallback and terminal outcomes.",
+      "exclusion_rule": "Exclude only operator interruption or independently verified instrumentation corruption and retain a reason-coded exclusion ledger. Do not exclude incorrect text, timeout, fallback failure or emulator impact."
+    }
+  },
+  "reproducibility": {
+    "git_commit": null,
+    "command": null,
+    "environment_path": null,
+    "environment_captured": false,
+    "model_identity": null,
+    "model_sha256": null,
+    "executable_sha256": null,
+    "fixture_sha256": null,
+    "implementation_hashes": [],
+    "limitations": [
+      "The Game Translator and melonDS binaries, ROM/build, save state, Region bindings, environment and command are not frozen.",
+      "No authorized actual-game dialogue fixture or raw packet/timing artifact is present.",
+      "The implementation slice is request-time bounded read only; continuous polling/dedupe and stronger ROM fingerprint/sentinel hardening are outside this manifest unless it is revised and frozen before execution.",
+      "The app cannot change stock melonDS INADDR_ANY binding; the loopback-only client and Windows Firewall are operational mitigations rather than protocol authentication."
+    ]
+  },
+  "raw_evidence": {
+    "available": false,
+    "seal_status": "NOT_AVAILABLE",
+    "artifacts": [],
+    "unavailability_reason": "The experiment has not been executed."
+  },
+  "privacy": {
+    "classification": "LOCAL_ONLY",
+    "contains_secrets": false,
+    "contains_personal_data": false,
+    "contains_game_content": true,
+    "redaction_notes": "Future ROM identity, save-state references, guest bytes, decoded dialogue, screenshots and OCR text remain LOCAL_ONLY. Packet metadata may be published only after confirming it contains no game text or secret data."
+  },
+  "licensing": {
+    "status": "NOASSERTION",
+    "spdx_expression": null,
+    "redistribution": "METADATA_ONLY",
+    "notes": "Only the prospective plan and official source citations are public; no ROM, save state, game dialogue, model weights or upstream source snapshot is redistributed."
+  },
+  "source_ids": [
+    "OR-S-0014",
+    "OR-S-0015",
+    "OR-S-0017",
+    "OR-S-0018",
+    "OR-S-0019",
+    "OR-S-0020",
+    "OR-S-0021",
+    "OR-S-0022",
+    "OR-S-0023",
+    "OR-S-0024",
+    "OR-S-0025",
+    "OR-S-0026",
+    "OR-S-0027",
+    "OR-S-0028",
+    "OR-S-0029"
+  ],
+  "internal_references": [
+    "PLAN.md",
+    "README.md",
+    "docs/requirements-v2.0.md",
+    "docs/architecture.md",
+    "docs/data-model.md",
+    "docs/performance-slo.md",
+    "docs/phase-plan.md",
+    "docs/openresearch/README.md"
+  ],
+  "reported_observation": null,
+  "conclusion": {
+    "experiment_outcome": "INCONCLUSIVE",
+    "statement": "No actual-ROM run has occurred. The registry does not claim successful dialogue extraction, lower latency, acceptable emulator impact, correct fallback or either 700ms/1000ms performance tier.",
+    "limitations": [
+      "All runtime claims remain untested.",
+      "The official-source review establishes interface behavior and constraints but cannot substitute for an actual ROM-specific decoder and address binding.",
+      "A future supporting PoC remains NON_GATE until a separate eligible Phase Gate plan and raw evidence satisfy the repository protocol."
+    ]
+  }
+}

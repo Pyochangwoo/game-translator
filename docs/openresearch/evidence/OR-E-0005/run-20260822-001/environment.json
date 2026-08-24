@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "experiment_id": "OR-E-0005",
+  "captured_at_utc": "2026-08-22T05:06:04.216449+00:00",
+  "platform": "Windows-10-10.0.22631-SP0",
+  "windows": [
+    "10",
+    "10.0.22631",
+    "SP0",
+    "Multiprocessor Free"
+  ],
+  "python": "3.11.16",
+  "python_executable": "D:\\edu_translate\\.venv\\Scripts\\python.exe",
+  "packages": {
+    "httpx": "0.28.1",
+    "opencv-contrib-python": "4.10.0.84",
+    "paddleocr": "3.7.0",
+    "paddlepaddle": "3.3.1",
+    "PySide6": "6.11.1"
+  },
+  "gpus": [
+    {
+      "raw_inventory": "NVIDIA GeForce RTX 3060, 12288, 591.86"
+    },
+    {
+      "raw_inventory": "NVIDIA GeForce RTX 4070 SUPER, 12282, 591.86"
+    }
+  ],
+  "git_head": "a19506abfc40f1122ff9c6d3100dcb7f7107d66a",
+  "endpoint": "http://127.0.0.1:18080/v1/chat/completions",
+  "model_alias": "game-translator-rosetta-4b",
+  "model_sha256": "6251a405bfdd44abe3f4be07a78d6e38860fa29089b71c485a5ce9cf4509bb14",
+  "server_sha256": "8dde7d26da74334a28d0b449d841af0d3789dd392c38ca003a074a0ef7f5fc48",
+  "server_version": "e3546c7",
+  "provider_preflight": {
+    "health": "ready",
+    "model_alias_verified": true,
+    "props_sha256": "462b48fc45267d992280d90923d48b31f089e40025662c45f079c474510732fc"
+  },
+  "fixture": {
+    "path": "tests/fixtures/dialogues.json",
+    "sha256": "7a11264ad5acc9f6b0e220c7e23b4ffac3f99de1aeb542d700a709d8c62bdf89"
+  },
+  "background": {
+    "path": "tests/assets/synthetic_dialogue_background.png",
+    "sha256": "af39af5c5955743d964fa82452d37c54dc267ea447dbf94edf2841a2e2713de3"
+  },
+  "implementation_hashes": {
+    "tools/benchmark_phase6_pipeline.py": "a6bc9830c50d2b39f7e333135ccece8fc1532c317d2b3ad63ec308d8e0f91e41",
+    "src/game_translator/evaluation/phase6_pipeline.py": "42717d3a97b4c8691a4af0f64c3abab128ec835128282adfb020f20dcb7d2337",
+    "src/game_translator/application/use_cases/translate_default_region.py": "fb8f7c1198282ec46639342ad50928ccc03fc5f6163100be87c4438dcf136bf5",
+    "src/game_translator/application/use_cases/translate_plain.py": "251dc91de8d939df9cbc88e0434139c6e762aa3eb9c69ca1f59a0aa978cd61f8",
+    "src/game_translator/infrastructure/ai/openai_stream.py": "60d3442b6729e15f9b3736de3d82bfae041f92818c5c33b388b0572ad50363d3",
+    "src/game_translator/infrastructure/capture/windows_gdi.py": "7d16f6aa25f3bb18e7b77483ef6582adaf803741400d728e6ad1d9b1de501be9",
+    "src/game_translator/infrastructure/ocr/paddle.py": "d54a33ea906a75f651aacf22599fc109e9a89d6de53b0df29349ac92174607b9",
+    "src/game_translator/infrastructure/ocr/preprocess.py": "7fa902061549950f311ad2e4db5fceb3071a27e12fe410ffa10e2f9e8fd8bfbd",
+    "tools/generate_synthetic_dialogue_fixture.py": "97cedd0f125ab729564e76ae6bb54803e74831e8297b523d32c85c057426ca79"
+  }
+}

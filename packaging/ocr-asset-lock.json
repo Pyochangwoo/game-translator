@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "model_family": "PP-OCRv6",
+  "revision": "UNSET",
+  "provenance": "UNSET",
+  "files": [
+    {
+      "path": "PP-OCRv6_small_det/inference.json",
+      "sha256": "UNSET"
+    },
+    {
+      "path": "PP-OCRv6_small_det/inference.pdiparams",
+      "sha256": "UNSET"
+    },
+    {
+      "path": "PP-OCRv6_small_det/inference.yml",
+      "sha256": "UNSET"
+    },
+    {
+      "path": "PP-OCRv6_small_rec/inference.json",
+      "sha256": "UNSET"
+    },
+    {
+      "path": "PP-OCRv6_small_rec/inference.pdiparams",
+      "sha256": "UNSET"
+    },
+    {
+      "path": "PP-OCRv6_small_rec/inference.yml",
+      "sha256": "UNSET"
+    },
+    {
+      "path": "PP-OCRv6_tiny_det/inference.json",
+      "sha256": "UNSET"
+    },
+    {
+      "path": "PP-OCRv6_tiny_det/inference.pdiparams",
+      "sha256": "UNSET"
+    },
+    {
+      "path": "PP-OCRv6_tiny_det/inference.yml",
+      "sha256": "UNSET"
+    },
+    {
+      "path": "PP-OCRv6_tiny_rec/inference.json",
+      "sha256": "UNSET"
+    },
+    {
+      "path": "PP-OCRv6_tiny_rec/inference.pdiparams",
+      "sha256": "UNSET"
+    },
+    {
+      "path": "PP-OCRv6_tiny_rec/inference.yml",
+      "sha256": "UNSET"
+    }
+  ]
+}

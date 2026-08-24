@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0.0",
+  "experiment_id": "OR-E-0003",
+  "title": "Planned selected-glossary quality and latency comparison",
+  "status": "PLANNED",
+  "created_on": "2026-08-22",
+  "question_ids": ["OR-Q-0003"],
+  "requirement_ids": ["GLOSS-002", "GLOSS-003", "GLOSS-004", "GLOSS-006", "GLOSS-008", "OPENR-002", "OPENR-004", "OPENR-005"],
+  "evidence_scope": "ACTUAL_GAME",
+  "evidence_class": "PLANNED_EXPERIMENT",
+  "registration": {
+    "timing": "PROSPECTIVE",
+    "registered_on": "2026-08-22",
+    "registered_before_execution": true,
+    "manifest_frozen": false,
+    "supersedes": null
+  },
+  "gate": {
+    "eligibility": "NON_GATE",
+    "outcome": "NOT_EVALUATED",
+    "target": null,
+    "reason": "This is an unfrozen, unexecuted experiment plan with no raw actual-game evidence or blind quality scores.",
+    "decision_id": null
+  },
+  "hypothesis": {
+    "statement": "Deterministically injecting only up to eight matched glossary pairs will reduce critical terminology errors without violating the frozen latency, completion or general-quality criteria.",
+    "falsification_criteria": [
+      "Critical terminology error rate does not improve over the no-glossary control.",
+      "Blind general-quality scores or valid completion rate regress beyond the frozen tolerance.",
+      "Matched-pair injection violates the frozen latency limit or no-match requests differ from control."
+    ]
+  },
+  "design": {
+    "baseline": "For every frozen source sentence, compare no glossary with the deterministic selected glossary produced by the same immutable game-profile snapshot.",
+    "independent_variables": [
+      "selected glossary: disabled versus enabled",
+      "matched entry count: zero, one to four, and five to eight"
+    ],
+    "controlled_variables": [
+      "Same sentence, context, prompt version, model, server and sampling settings",
+      "Same immutable glossary snapshot and normalization version",
+      "Randomized condition order and blind human quality scoring"
+    ],
+    "metrics": [
+      {
+        "name": "critical_terminology_error_rate",
+        "unit": "proportion",
+        "aggregation": "errors divided by preregistered terminology opportunities",
+        "success_criterion": "Selected glossary must reduce the rate versus control by the preregistered effect threshold."
+      },
+      {
+        "name": "blind_general_translation_quality",
+        "unit": "rubric points",
+        "aggregation": "paired median and preregistered non-inferiority interval",
+        "success_criterion": "Selected glossary must be non-inferior to control under the frozen rubric and margin."
+      },
+      {
+        "name": "translation_latency",
+        "unit": "milliseconds",
+        "aggregation": "paired delta and nearest-rank P95",
+        "success_criterion": "Selected glossary must satisfy the frozen project latency criterion and preregistered regression tolerance."
+      },
+      {
+        "name": "no_match_request_identity",
+        "unit": "proportion",
+        "aggregation": "byte-identical dynamic messages divided by no-match cases",
+        "success_criterion": "The value must equal 1.0."
+      }
+    ],
+    "sample_plan": {
+      "input_count": 50,
+      "request_count": null,
+      "repeats_per_setting": 2,
+      "warmup_count": 3,
+      "inclusion_rule": "Include frozen representative actual-game sentences across zero, low and high glossary-match strata and retain all model failures.",
+      "exclusion_rule": "Exclude only duplicate fixture mistakes, rights violations discovered before execution or independently verified instrumentation failure."
+    }
+  },
+  "reproducibility": {
+    "git_commit": null,
+    "command": null,
+    "environment_path": null,
+    "environment_captured": false,
+    "model_identity": "Planned YanoljaNEXT-Rosetta-4B-2511 Q5_K_M GGUF",
+    "model_sha256": null,
+    "executable_sha256": null,
+    "fixture_sha256": null,
+    "implementation_hashes": [],
+    "limitations": [
+      "The game, glossary snapshot, scoring rubric, raters, binaries and fixture hashes are not frozen yet.",
+      "Human quality scoring may require inter-rater agreement and adjudication rules."
+    ]
+  },
+  "raw_evidence": {
+    "available": false,
+    "seal_status": "NOT_AVAILABLE",
+    "artifacts": [],
+    "unavailability_reason": "The experiment has not been executed."
+  },
+  "privacy": {
+    "classification": "LOCAL_ONLY",
+    "contains_secrets": false,
+    "contains_personal_data": false,
+    "contains_game_content": true,
+    "redaction_notes": "Future fixtures, translations and game-specific glossary content stay outside Git until redistribution rights are verified."
+  },
+  "licensing": {
+    "status": "NOASSERTION",
+    "spdx_expression": null,
+    "redistribution": "METADATA_ONLY",
+    "notes": "Only experiment metadata is public; game text and derived glossary material are not approved for redistribution."
+  },
+  "source_ids": ["OR-S-0008", "OR-S-0009"],
+  "internal_references": ["PLAN.md", "docs/requirements-v2.0.md", "docs/glossary-design.md"],
+  "reported_observation": null,
+  "conclusion": {
+    "experiment_outcome": "INCONCLUSIVE",
+    "statement": "No glossary comparison has run; neither a quality improvement nor a latency cost is claimed.",
+    "limitations": [
+      "No representative game fixture or immutable glossary snapshot has been sealed.",
+      "No blind scores, request envelopes or request-level timings exist."
+    ]
+  }
+}

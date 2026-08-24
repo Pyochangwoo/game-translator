@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0.0",
+  "experiment_id": "OR-E-0002",
+  "title": "Planned Rosetta template and server-option comparison",
+  "status": "PLANNED",
+  "created_on": "2026-08-22",
+  "question_ids": ["OR-Q-0002"],
+  "requirement_ids": ["AI-001", "AI-002", "AI-007", "OPENR-002", "OPENR-003", "OPENR-005"],
+  "evidence_scope": "ACTUAL_MODEL_SYNTHETIC",
+  "evidence_class": "PLANNED_EXPERIMENT",
+  "registration": {
+    "timing": "PROSPECTIVE",
+    "registered_on": "2026-08-22",
+    "registered_before_execution": true,
+    "manifest_frozen": false,
+    "supersedes": null
+  },
+  "gate": {
+    "eligibility": "NON_GATE",
+    "outcome": "NOT_EVALUATED",
+    "target": null,
+    "reason": "This is an unfrozen plan. No requests were executed and no raw artifacts, environment capture or results exist.",
+    "decision_id": null
+  },
+  "hypothesis": {
+    "statement": "The selected GGUF template applied exactly once with stream=true, n=1, temperature=0.7 and a 64-token limit is the safest portable baseline; documented provider options require isolated comparison.",
+    "falsification_criteria": [
+      "Runtime inspection shows that the selected GGUF and server do not apply the expected template exactly once.",
+      "A single-variable documented alternative improves latency while meeting the same completion and quality criteria.",
+      "The baseline or an assumed portable option is rejected by the frozen server build."
+    ]
+  },
+  "design": {
+    "baseline": "Inspect the selected GGUF template and server properties, then use stream=true, n=1, temperature=0.7 and max_completion_tokens=64 without sending unverified provider extensions.",
+    "independent_variables": [
+      "max_completion_tokens: 64 versus a shorter preregistered limit",
+      "top_k: omitted versus llama.cpp extension 64",
+      "cache_prompt and cache-reuse: disabled versus one documented cache setting"
+    ],
+    "controlled_variables": [
+      "Frozen GGUF file, llama-server executable and chat-template identity",
+      "Prompt, synthetic fixture order, context size, thread settings and warm state",
+      "Change only one independent variable in each comparison"
+    ],
+    "metrics": [
+      {
+        "name": "time_to_first_translation_delta",
+        "unit": "milliseconds",
+        "aggregation": "nearest-rank P50 and P95 per setting",
+        "success_criterion": "Report all settings; a candidate may advance only if its P95 is lower than baseline under the frozen rule."
+      },
+      {
+        "name": "completion_latency",
+        "unit": "milliseconds",
+        "aggregation": "nearest-rank P50 and P95 per setting",
+        "success_criterion": "A candidate may advance only without a completion-latency regression under the frozen tolerance."
+      },
+      {
+        "name": "valid_plain_translation_rate",
+        "unit": "proportion",
+        "aggregation": "valid completions divided by included requests",
+        "success_criterion": "A candidate must meet the same preregistered completion and translation-quality floor as baseline."
+      }
+    ],
+    "sample_plan": {
+      "input_count": 24,
+      "request_count": null,
+      "repeats_per_setting": 3,
+      "warmup_count": 3,
+      "inclusion_rule": "Include every request after the frozen warm-up sequence, including timeouts and invalid responses.",
+      "exclusion_rule": "Exclude only operator interruption or independently verified instrumentation failure; record each exclusion before analysis."
+    }
+  },
+  "reproducibility": {
+    "git_commit": null,
+    "command": null,
+    "environment_path": null,
+    "environment_captured": false,
+    "model_identity": "Planned YanoljaNEXT-Rosetta-4B-2511 Q5_K_M GGUF",
+    "model_sha256": null,
+    "executable_sha256": null,
+    "fixture_sha256": null,
+    "implementation_hashes": [],
+    "limitations": [
+      "Exact artifact, executable, command, fixture and environment hashes must be added when the plan is frozen.",
+      "Synthetic sentences cannot establish actual-game end-to-end performance."
+    ]
+  },
+  "raw_evidence": {
+    "available": false,
+    "seal_status": "NOT_AVAILABLE",
+    "artifacts": [],
+    "unavailability_reason": "The experiment has not been executed."
+  },
+  "privacy": {
+    "classification": "OPEN",
+    "contains_secrets": false,
+    "contains_personal_data": false,
+    "contains_game_content": false,
+    "redaction_notes": "The plan contains configuration metadata only; future prompts and responses require a separate classification before capture."
+  },
+  "licensing": {
+    "status": "NOASSERTION",
+    "spdx_expression": null,
+    "redistribution": "METADATA_ONLY",
+    "notes": "The plan cites upstream documentation and does not redistribute model weights or documentation text."
+  },
+  "source_ids": ["OR-S-0007", "OR-S-0008", "OR-S-0009", "OR-S-0010", "OR-S-0011", "OR-S-0012", "OR-S-0013"],
+  "internal_references": ["PLAN.md", "docs/requirements-v2.0.md", "docs/openresearch/README.md"],
+  "reported_observation": null,
+  "conclusion": {
+    "experiment_outcome": "INCONCLUSIVE",
+    "statement": "No option comparison has run; this record defines only the variables and evidence needed for a future freeze.",
+    "limitations": [
+      "No requests, timings, translations or runtime inspection artifacts exist.",
+      "No configuration is promoted beyond the already documented compatibility baseline."
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "question_id": "OR-Q-0004",
+  "title": "Warm Capture-to-Overlay two-tier latency hypothesis",
+  "status": "ACTIVE",
+  "created_on": "2026-08-22",
+  "phase_scope": [3, 4, 5, 6, 9, 12, 16],
+  "requirement_ids": ["CAP-001", "OCR-001", "OCR-004", "AI-002", "OVR-003", "OPENR-002", "OPENR-004", "OPENR-005"],
+  "research_question": "Can the warm default-region path Capture→Tiny OCR→Rosetta→validated Overlay achieve an ideal end-to-end nearest-rank P95 of at most 700 ms and a hard per-request maximum of at most 1000 ms on the target Windows and RTX 3060 environment without excluding failures or low-confidence samples?",
+  "hypothesis": {
+    "statement": "For a frozen representative actual-game fixture and warm local runtime, the default-region path using Tiny OCR and the frozen Rosetta baseline will display a validated plain translation at nearest-rank P95 no greater than 700 ms while every included request completes within a maximum of 1000 ms.",
+    "falsification_criteria": [
+      "Nearest-rank P95 from capture start to validated overlay commit exceeds 700 ms.",
+      "Any included request takes more than 1000 ms from capture start to validated overlay commit.",
+      "The measurement omits timeouts, OCR-empty, low-confidence, invalid-response or stale-result samples required by the frozen inclusion rule.",
+      "The latency target is met only by violating the frozen OCR accuracy, completion or translation-quality criteria."
+    ]
+  },
+  "registration": {
+    "status": "NOT_YET_PREREGISTERED",
+    "notes": "OR-E-0004 is a PLANNED/NON_GATE hypothesis only; no 700 ms P95 or 1000 ms maximum result is claimed. Exact fixtures and instrumentation must be frozen first."
+  },
+  "source_ids": ["OR-S-0008", "OR-S-0009", "OR-S-0012", "OR-S-0013"],
+  "experiment_ids": ["OR-E-0004", "OR-E-0005"],
+  "decision_ids": [],
+  "constraints": [
+    "Measure capture, preprocess and OCR, time to first translation delta, completion validation and overlay commit separately as well as end to end.",
+    "Report cache hits separately and do not count them as model-path samples.",
+    "Evaluate both tiers: ideal nearest-rank P95 at most 700 ms and hard per-request maximum at most 1000 ms; meeting only the hard tier does not support the ideal tier.",
+    "Treat both latency tiers as prospective targets, not as an achieved product guarantee."
+  ]
+}
