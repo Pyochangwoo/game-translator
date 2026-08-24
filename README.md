@@ -2,6 +2,16 @@
 
 Windows 게임 창의 지정 영역을 OCR로 읽고, 문맥을 반영한 한국어 번역과 영어 학습 항목을 오버레이로 제공하는 로컬 우선 데스크톱 애플리케이션입니다.
 
+## 화면 미리보기
+
+### 번역·오버레이
+
+![번역 결과와 게임 오버레이 제어 화면](docs/assets/readme/translation-overlay.png)
+
+| 번역 대상 연결·캡처 | AI·단축키 설정 |
+| --- | --- |
+| ![번역 대상 연결과 캡처 화면](docs/assets/readme/app-overview.png) | ![AI 서버와 단축키 설정 화면](docs/assets/readme/ai-hotkey-settings.png) |
+
 작업을 시작할 때는 먼저 [실행 계획](PLAN.md)을 확인합니다. 세부 기준은 [요구사항 v2.0](docs/requirements-v2.0.md), [단계별 계획](docs/phase-plan.md), [데이터 모델](docs/data-model.md), [프로젝트 전용 OPENRESEARCH 규약](docs/openresearch/README.md), [게임별 용어집 계약](docs/glossary-design.md)입니다.
 
 ## 핵심 흐름
